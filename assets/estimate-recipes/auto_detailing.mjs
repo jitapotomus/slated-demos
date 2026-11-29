@@ -7,20 +7,16 @@ export default {
   "fields": [
     {
       "key": "service",
-      "label": "Package",
-      "type": "select",
+      "label": "What do you want done?",
+      "type": "multi",
       "options": [
         {
           "value": "exterior",
-          "label": "Exterior"
+          "label": "Exterior wash and wax"
         },
         {
           "value": "interior",
-          "label": "Interior"
-        },
-        {
-          "value": "full",
-          "label": "Full detail"
+          "label": "Interior deep clean"
         },
         {
           "value": "correction",
@@ -29,9 +25,17 @@ export default {
         {
           "value": "ceramic",
           "label": "Ceramic coating"
+        },
+        {
+          "value": "touchup",
+          "label": "Paint chip touch-up"
         }
       ],
-      "default": "full"
+      "default": [
+        "exterior",
+        "interior"
+      ],
+      "minPick": 1
     },
     {
       "key": "vehicle",
@@ -78,68 +82,29 @@ export default {
       "default": "normal"
     },
     {
-      "key": "pet_hair",
-      "label": "Pet hair",
-      "type": "select",
+      "key": "extras",
+      "label": "Add-ons",
+      "type": "multi",
+      "minPick": 0,
+      "default": [],
       "options": [
         {
-          "value": "no",
-          "label": "No"
+          "value": "pet_hair",
+          "label": "Pet hair removal"
         },
         {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "engine",
-      "label": "Engine bay",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
+          "value": "engine",
+          "label": "Engine bay"
         },
         {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "headlights",
-      "label": "Headlight restoration",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
+          "value": "headlights",
+          "label": "Headlight restoration"
         },
         {
-          "value": "yes",
-          "label": "Yes"
+          "value": "odor",
+          "label": "Odor treatment"
         }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "odor",
-      "label": "Odor treatment",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
-        },
-        {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
+      ]
     }
   ],
   "rules": [
@@ -149,10 +114,20 @@ export default {
       "prices": {
         "exterior": "service_exterior",
         "interior": "service_interior",
-        "full": "service_full",
         "correction": "service_correction",
-        "ceramic": "service_ceramic"
+        "ceramic": "service_ceramic",
+        "touchup": "service_touchup"
       }
+    },
+    {
+      "field": "service",
+      "op": "bundle",
+      "values": [
+        "exterior",
+        "interior"
+      ],
+      "price": "bundle_full",
+      "label": "Full detail savings (inside + outside)"
     },
     {
       "field": "vehicle",
@@ -174,31 +149,13 @@ export default {
       }
     },
     {
-      "field": "pet_hair",
+      "field": "extras",
       "op": "add",
       "prices": {
-        "yes": "pet_hair_yes"
-      }
-    },
-    {
-      "field": "engine",
-      "op": "add",
-      "prices": {
-        "yes": "engine_yes"
-      }
-    },
-    {
-      "field": "headlights",
-      "op": "add",
-      "prices": {
-        "yes": "headlights_yes"
-      }
-    },
-    {
-      "field": "odor",
-      "op": "add",
-      "prices": {
-        "yes": "odor_yes"
+        "pet_hair": "pet_hair_yes",
+        "engine": "engine_yes",
+        "headlights": "headlights_yes",
+        "odor": "odor_yes"
       }
     }
   ],
@@ -221,27 +178,22 @@ export default {
       "max": 10000
     },
     "service_exterior": {
-      "label": "Package — Exterior",
+      "label": "Exterior wash and wax",
       "default": 10000,
       "unit": "cents"
     },
     "service_interior": {
-      "label": "Package — Interior",
+      "label": "Interior deep clean",
       "default": 12500,
       "unit": "cents"
     },
-    "service_full": {
-      "label": "Package — Full detail",
-      "default": 20000,
-      "unit": "cents"
-    },
     "service_correction": {
-      "label": "Package — Paint correction",
+      "label": "Paint correction",
       "default": 60000,
       "unit": "cents"
     },
     "service_ceramic": {
-      "label": "Package — Ceramic coating",
+      "label": "Ceramic coating",
       "default": 160000,
       "unit": "cents"
     },
@@ -288,23 +240,33 @@ export default {
       "max": 30000
     },
     "pet_hair_yes": {
-      "label": "Pet hair — Yes",
+      "label": "Pet hair removal",
       "default": 5000,
       "unit": "cents"
     },
     "engine_yes": {
-      "label": "Engine bay — Yes",
+      "label": "Engine bay",
       "default": 5000,
       "unit": "cents"
     },
     "headlights_yes": {
-      "label": "Headlight restoration — Yes",
+      "label": "Headlight restoration",
       "default": 7500,
       "unit": "cents"
     },
     "odor_yes": {
-      "label": "Odor treatment — Yes",
+      "label": "Odor treatment",
       "default": 7500,
+      "unit": "cents"
+    },
+    "service_touchup": {
+      "label": "Paint chip touch-up",
+      "default": 7500,
+      "unit": "cents"
+    },
+    "bundle_full": {
+      "label": "Full detail savings (inside + outside)",
+      "default": 2500,
       "unit": "cents"
     }
   },

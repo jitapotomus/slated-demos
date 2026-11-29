@@ -18,6 +18,9 @@ export function estimate(recipe, prices = {}, answers = {}) {
     const v = Object.hasOwn(answers,f.key) ? answers[f.key] : f.default;
     if (f.type === 'number') {
       if (!Number.isSafeInteger(v) || v<f.min || v>f.max) fail(`Check ${f.label}.`);
+    } else if (f.type === 'multi') {
+      if (!Array.isArray(v) || v.length < (f.minPick ?? 0) || v.length > f.options.length ||
+          new Set(v).size !== v.length || !Array.from(v).every(value=>f.options.some(o=>o.value===value))) fail(`Choose ${f.label}.`);
     } else if (!f.options.some(o=>o.value===v)) fail(`Choose ${f.label}.`);
     a[f.key] = v;
   }
@@ -40,15 +43,20 @@ export function estimate(recipe, prices = {}, answers = {}) {
       }
       const unit=f.unit || f.label;
       add(`${units} ${units===1 ? unit.replace(/s$/,'') : unit}`,cents,f.key);  // "1 bathroom", "2 bathrooms"
+    } else if (rule.op === 'bundle') {
+      if (f.type === 'multi' && rule.values.every(v=>value.includes(v))) add(rule.label,-p[rule.price],f.key);
     } else {
-      const option = f.options.find(o=>o.value===value), key = rule.prices[value];
-      if (!key) continue;
-      const label = `${f.label.replace(/[?:]$/,"")}: ${option.label}`;  // "What do you need: X", not "need?: X"
-      if (rule.op === 'multiply' || rule.op === 'discount') {
-        const subtotal = rule.scope ? lines.filter(l=>rule.scope.includes(l.key)).reduce((n,l)=>n+l.cents,0) : total;
-        const factor = rule.op === 'discount' ? -p[key] : p[key]-10000;
-        add(label,Math.round(subtotal*factor/10000),f.key);
-      } else add(label,p[key],f.key);
+      const options = f.type === 'multi' ? f.options.filter(o=>value.includes(o.value)) : [f.options.find(o=>o.value===value)];
+      for (const option of options) {
+        const key = rule.prices[option.value];
+        if (!key) continue;
+        const label = `${f.label.replace(/[?:]$/,"")}: ${option.label}`;  // "What do you need: X", not "need?: X"
+        if (rule.op === 'multiply' || rule.op === 'discount') {
+          const subtotal = rule.scope ? lines.filter(l=>rule.scope.includes(l.key)).reduce((n,l)=>n+l.cents,0) : total;
+          const factor = rule.op === 'discount' ? -p[key] : p[key]-10000;
+          add(label,Math.round(subtotal*factor/10000),f.key);
+        } else add(label,p[key],f.key);
+      }
     }
   }
   if (total<p.minimum) add('Minimum charge',p.minimum-total,'minimum');
@@ -70,6 +78,17 @@ export const estimateText = result => {
 export function answerText(recipe, answers) {
   return recipe.fields.map(f=> {
     const v = answers[f.key] ?? f.default;
-    return `${f.label.replace(/[?:]$/,"")}: ${f.type==='number' ? v+(f.unit ? ' '+f.unit : '') : f.options.find(o=>o.value===v)?.label}`;
+    const text = f.type==='number' ? v+(f.unit ? ' '+f.unit : '') : f.type==='multi'
+      ? f.options.filter(o=>v.includes(o.value)).map(o=>o.label).join(', ') || 'None'
+      : f.options.find(o=>o.value===v)?.label;
+    return `${f.label.replace(/[?:]$/,"")}: ${text}`;
   }).join('\n');
+}
+
+// A mixed selection uses a range if any selected service needs one.
+export function kindFor(recipe, modes = {}, answers = {}) {
+  const field = recipe.fields.find(f=>f.key===recipe.serviceField);
+  const value = answers?.[field.key] ?? field.default;
+  if (field.type === 'multi') return Array.isArray(value) && value.some(v=>modes[v]==='B') ? 'B' : recipe.kind;
+  return modes[value] || recipe.kind;
 }

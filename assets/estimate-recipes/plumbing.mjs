@@ -10,7 +10,8 @@ export default {
     {
       "key": "service",
       "label": "What do you need?",
-      "type": "select",
+      "type": "multi",
+      "minPick": 1,
       "options": [
         {"value": "drain", "label": "Clogged sink or tub drain"},
         {"value": "toilet_clog", "label": "Clogged toilet"},
@@ -23,7 +24,7 @@ export default {
         {"value": "heater_tankless", "label": "Tankless water heater"},
         {"value": "other", "label": "Leak or something else"}
       ],
-      "default": "drain"
+      "default": ["drain"]
     },
     {
       "key": "timing",
@@ -83,6 +84,7 @@ export default {
     "timing_emergency": {"label": "Emergency, right away", "default": 16500, "unit": "bps", "max": 30000}
   },
   "notes": [
+    "Several jobs in one visit are added together. The plumber confirms the price before any work starts.",
     "Leaks and unknown problems start with a service call. The plumber tells you the price before any work starts.",
     "New fixtures like a toilet or faucet are extra unless the line says included."
   ]

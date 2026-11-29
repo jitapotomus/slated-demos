@@ -1,4 +1,4 @@
-import { estimate, estimateText } from './estimate.js';
+import { estimate, estimateText, kindFor } from './estimate.js';
 import { recipes } from './estimate-recipes/index.mjs';
 
 const panel=document.querySelector('#instant-estimate');
@@ -21,7 +21,7 @@ if (panel) {
   let pageCache;
   const pages=()=>{
     if(pageCache)return pageCache;
-    const kind=f=>f.type==='number' ? 'number' : (f.options?.length<=3 ? 'small' : 'big');
+    const kind=f=>f.type==='multi' ? 'big' : f.type==='number' ? 'number' : (f.options?.length<=3 ? 'small' : 'big');
     const out=[];
     fields().forEach((f,i)=>{
       const last=out[out.length-1], prev=last && fields()[last[last.length-1]];
@@ -30,7 +30,7 @@ if (panel) {
     return pageCache=out;
   };
   const priceStep=()=>pages().length, contactStep=()=>priceStep()+1;
-  const price=()=>estimate({...config.recipe,kind:config.modes[answers[config.recipe.serviceField]] || config.recipe.kind},config.prices,answers);
+  const price=()=>estimate({...config.recipe,kind:kindFor(config.recipe,config.modes,answers)},config.prices,answers);
   function field(f) {
     const wrap=el('fieldset'), legend=el('legend',f.label);wrap.append(legend);
     if (f.type==='number') {
@@ -40,11 +40,15 @@ if (panel) {
       if(f.presets){const presets=el('div','',{class:'estimate-choices'});f.presets.forEach(p=>{const b=el('button',p.label,{type:'button'});b.addEventListener('click',()=>{input.value=p.value;answers[f.key]=p.value;});presets.append(b);});wrap.append(presets,el('p',/sq ft/.test(f.unit||'') ? 'Or enter the exact square feet below.' : 'Or type the exact number below.'));}
       wrap.append(input);
     } else {
+      const multi=f.type==='multi';
+      if(multi)wrap.append(el('p','Pick all that apply.',{class:'estimate-hint'}));
       const options=el('div','',{class:'estimate-choices'});
       f.options.forEach((o,i)=>{
-        const label=el('label'), input=el('input','',{type:'radio',name:f.key,value:o.value});
-        input.checked=answers[f.key]===o.value;
-        input.addEventListener('change',()=>{answers[f.key]=o.value;});
+        const label=el('label'), input=el('input','',{type:multi ? 'checkbox' : 'radio',name:f.key,value:o.value});
+        input.checked=multi ? answers[f.key].includes(o.value) : answers[f.key]===o.value;
+        input.addEventListener('change',()=>{
+          answers[f.key]=multi ? f.options.filter(option=>option.value===o.value ? input.checked : answers[f.key].includes(option.value)).map(option=>option.value) : o.value;
+        });
         label.append(input,el('span',o.label));
         if(f.drawing==='truck') {
           const truck=el('span','',{class:'estimate-truck','aria-hidden':'true'}), units=[1,2,4,6,8][i];
@@ -70,6 +74,7 @@ if (panel) {
         const data=await response.json();if(!response.ok)throw Error(data.error || 'The helper is busy. Pick your options below.');
         if(data.needs_visit || !Object.keys(data.picks || {}).length)throw Error(data.note || 'We could not tell what you need. Pick below, or call us.');
         for(const f of fields())if(f.type==='number')answers[f.key]=Object.hasOwn(data.picks,f.key) ? data.picks[f.key] : (f.min > 0 ? f.default : 0);  // not mentioned: none, or the default when 0 isn't allowed (bedrooms)
+        for(const f of fields())if(f.type==='multi')answers[f.key]=Object.hasOwn(data.picks,f.key) ? data.picks[f.key] : (f.minPick ? [...f.default] : []);
         for(const [k,v] of Object.entries(data.picks))if(fields().some(f=>f.key===k && f.type!=='number'))answers[k]=v;
         assistNote=(data.note || '').replace(/([^.!?])$/,'$1.')+' Check it below, or go Back to change anything.';
         price();step=priceStep();busy=false;render();
@@ -90,7 +95,7 @@ if (panel) {
       if(step===0 && config.recipe.assist && source.dataset.endpoint)content.append(assistBox());
     } else if(step===priceStep()) {
       result=price();if(assistNote)content.append(el('p',assistNote,{class:'estimate-assist-note'}));content.append(el('h2',`Your estimate: ${estimateText(result)}`));
-      const list=el('ul');result.lines.forEach(l=>list.append(el('li',`${l.label}: $${(l.cents/100).toFixed(2)}`)));content.append(list);
+      const list=el('ul');result.lines.forEach(l=>list.append(el('li',`${l.label}: ${l.cents<0 ? '-' : ''}$${(Math.abs(l.cents)/100).toFixed(2)}`)));content.append(list);
       result.notes.forEach(note=>content.append(el('p',note)));
       next.textContent='Send my request';
     } else {
@@ -138,6 +143,10 @@ if (panel) {
     if(step===contactStep())return send();
     if(step<priceStep()) {
       for(const input of content.querySelectorAll('input[type=number]'))if(!input.value || !input.reportValidity())return;
+      for(const i of pages()[step]) {
+        const f=fields()[i];
+        if(f.type==='multi' && answers[f.key].length<(f.minPick ?? 0)){error.textContent='Pick at least one.';return;}
+      }
     }
     try {if(step===priceStep()-1)price();step++;render();}catch(err){error.textContent=err.message;}
   });

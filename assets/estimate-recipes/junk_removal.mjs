@@ -59,36 +59,21 @@ export default {
       "default": "none"
     },
     {
-      "key": "stairs",
-      "label": "Stairs",
-      "type": "select",
+      "key": "access",
+      "label": "Anything that makes it harder?",
+      "type": "multi",
+      "minPick": 0,
+      "default": [],
       "options": [
         {
-          "value": "no",
-          "label": "No"
+          "value": "stairs",
+          "label": "Stairs"
         },
         {
-          "value": "yes",
-          "label": "Yes"
+          "value": "carry",
+          "label": "Long carry (far from the truck)"
         }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "carry",
-      "label": "Long carry",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
-        },
-        {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
+      ]
     },
     {
       "key": "mattresses",
@@ -141,17 +126,11 @@ export default {
       }
     },
     {
-      "field": "stairs",
+      "field": "access",
       "op": "add",
       "prices": {
-        "yes": "stairs_yes"
-      }
-    },
-    {
-      "field": "carry",
-      "op": "add",
-      "prices": {
-        "yes": "carry_yes"
+        "stairs": "stairs_yes",
+        "carry": "carry_yes"
       }
     },
     {
@@ -238,12 +217,12 @@ export default {
       "max": 30000
     },
     "stairs_yes": {
-      "label": "Stairs — Yes",
+      "label": "Stairs",
       "default": 5000,
       "unit": "cents"
     },
     "carry_yes": {
-      "label": "Long carry — Yes",
+      "label": "Long carry",
       "default": 5000,
       "unit": "cents"
     },

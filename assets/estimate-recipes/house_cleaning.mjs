@@ -69,84 +69,33 @@ export default {
       "default": "no"
     },
     {
-      "key": "oven",
-      "label": "Inside oven",
-      "type": "select",
+      "key": "extras",
+      "label": "Extras",
+      "type": "multi",
+      "minPick": 0,
+      "default": [],
       "options": [
         {
-          "value": "no",
-          "label": "No"
+          "value": "oven",
+          "label": "Inside oven"
         },
         {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "fridge",
-      "label": "Inside fridge",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
+          "value": "fridge",
+          "label": "Inside fridge"
         },
         {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "windows",
-      "label": "Inside windows",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
+          "value": "windows",
+          "label": "Inside windows"
         },
         {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "cabinets",
-      "label": "Inside cabinets",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
+          "value": "cabinets",
+          "label": "Inside cabinets"
         },
         {
-          "value": "yes",
-          "label": "Yes"
+          "value": "laundry",
+          "label": "Laundry (one load)"
         }
-      ],
-      "default": "no"
-    },
-    {
-      "key": "laundry",
-      "label": "Laundry (one load)",
-      "type": "select",
-      "options": [
-        {
-          "value": "no",
-          "label": "No"
-        },
-        {
-          "value": "yes",
-          "label": "Yes"
-        }
-      ],
-      "default": "no"
+      ]
     },
     {
       "key": "frequency",
@@ -209,38 +158,14 @@ export default {
       }
     },
     {
-      "field": "oven",
+      "field": "extras",
       "op": "add",
       "prices": {
-        "yes": "oven_yes"
-      }
-    },
-    {
-      "field": "fridge",
-      "op": "add",
-      "prices": {
-        "yes": "fridge_yes"
-      }
-    },
-    {
-      "field": "windows",
-      "op": "add",
-      "prices": {
-        "yes": "windows_yes"
-      }
-    },
-    {
-      "field": "cabinets",
-      "op": "add",
-      "prices": {
-        "yes": "cabinets_yes"
-      }
-    },
-    {
-      "field": "laundry",
-      "op": "add",
-      "prices": {
-        "yes": "laundry_yes"
+        "oven": "oven_yes",
+        "fridge": "fridge_yes",
+        "windows": "windows_yes",
+        "cabinets": "cabinets_yes",
+        "laundry": "laundry_yes"
       }
     },
     {
@@ -316,27 +241,27 @@ export default {
       "unit": "cents"
     },
     "oven_yes": {
-      "label": "Inside oven — Yes",
+      "label": "Inside oven",
       "default": 2500,
       "unit": "cents"
     },
     "fridge_yes": {
-      "label": "Inside fridge — Yes",
+      "label": "Inside fridge",
       "default": 2500,
       "unit": "cents"
     },
     "windows_yes": {
-      "label": "Inside windows — Yes",
+      "label": "Inside windows",
       "default": 5000,
       "unit": "cents"
     },
     "cabinets_yes": {
-      "label": "Inside cabinets — Yes",
+      "label": "Inside cabinets",
       "default": 4000,
       "unit": "cents"
     },
     "laundry_yes": {
-      "label": "Laundry (one load) — Yes",
+      "label": "Laundry (one load)",
       "default": 2000,
       "unit": "cents"
     },
