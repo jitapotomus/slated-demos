@@ -50,7 +50,7 @@ export function estimate(recipe, prices = {}, answers = {}) {
       for (const option of options) {
         const key = rule.prices[option.value];
         if (!key) continue;
-        const label = `${f.label.replace(/[?:]$/,"")}: ${option.label}`;  // "What do you need: X", not "need?: X"
+        const label = f.type==='multi' && f.key===recipe.serviceField ? option.label : `${f.label.replace(/[?:]$/,"")}: ${option.label}`;  // picked services show by name; others "What do you need: X"
         if (rule.op === 'multiply' || rule.op === 'discount') {
           const subtotal = rule.scope ? lines.filter(l=>rule.scope.includes(l.key)).reduce((n,l)=>n+l.cents,0) : total;
           const factor = rule.op === 'discount' ? -p[key] : p[key]-10000;
