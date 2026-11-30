@@ -117,3 +117,7 @@ footer a{color:#fff}
   .acts .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Consent checkbox: small box beside small text (matches the other demos). */
+.consent-pick{display:flex!important;gap:10px;align-items:flex-start;text-align:left;font-size:13px!important;line-height:1.45;font-weight:400;opacity:.85;margin:6px 0 12px}
+.consent-pick input{width:auto!important;min-height:0!important;height:auto;flex:0 0 auto;margin:3px 0 0;padding:0}.consent-pick span{flex:1;min-width:0}

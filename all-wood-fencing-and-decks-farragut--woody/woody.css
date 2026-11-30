@@ -112,3 +112,7 @@ footer p{margin:8px 0 0}
 .mbar a{flex:1;text-align:center;text-decoration:none;font:600 16px var(--head);letter-spacing:.1em;text-transform:uppercase;padding:12px 8px 10px;border-radius:5px;border:2px solid rgba(255,243,220,.6);color:#fff3dc}
 .mbar a:last-child{background:var(--red);border-color:var(--red)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Consent checkbox: small box beside small text (matches the other demos). */
+.consent-pick{display:flex!important;gap:10px;align-items:flex-start;text-align:left;font-size:13px!important;line-height:1.45;font-weight:400;opacity:.85;margin:6px 0 12px}
+.consent-pick input{width:auto!important;min-height:0!important;height:auto;flex:0 0 auto;margin:3px 0 0;padding:0}.consent-pick span{flex:1;min-width:0}
