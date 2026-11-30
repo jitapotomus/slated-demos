@@ -124,3 +124,6 @@ footer a{color:#fff}
   .acts .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Consent checkbox: keep the box small so its text wraps (was stretched full width, causing sideways scroll on phones). */
+.demo-form .consent-pick input{width:auto!important;min-height:0;flex:0 0 auto;margin-top:3px}.demo-form .consent-pick span{flex:1;min-width:0}
