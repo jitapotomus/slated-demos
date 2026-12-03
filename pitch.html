@@ -3,241 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website walkthrough</title>
+<title>Website plans</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- Screen-share pitch deck. Link: pitch.html?d=<demo folder>&b=<business>&t=<trade>&c=<city>
-     Arrows / space / click = next, F = full screen. Brand color is read from the demo site itself. -->
+<!-- Short screen-share deck for Zoom. Link: pitch.html?d=<demo folder>&b=<business>&c=<city>
+     Arrows / space / click = next, F = full screen. -->
 <style>
-:root{--brand:#2f4b7c;--ink:#16181d;--muted:#5d6270;--paper:#f5f3ef;--card:#fff;--line:#e3e0da}
+:root{--u:min(.5625vw,1vh);--brand:#1f3a5f;--ink:#15171c;--muted:#5c6170;--paper:#f6f4f0;--line:#e2ded7;--yes:#1f7a4a}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#111;color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
-.deck{position:fixed;inset:0;display:grid;place-items:center}
-.slide{position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--paper);display:none;padding:5.5% 6%;overflow:hidden}
-.slide.on{display:flex;flex-direction:column}
-.kick{font-size:1.1vmin;font-size:clamp(12px,1.4vmin,15px);letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--brand);margin:0 0 .6em}
-h1{font-size:clamp(30px,7vmin,76px);line-height:1.05;margin:0 0 .3em;letter-spacing:-.01em}
-h2{font-size:clamp(24px,4.6vmin,48px);line-height:1.1;margin:0 0 .6em;letter-spacing:-.01em}
-p,li{font-size:clamp(16px,3.1vmin,32px)}
-.muted{color:var(--muted)}
-.title{background:var(--brand);color:#fff;justify-content:center}
-.title .kick{color:#fff;opacity:.8}
-.title .by{margin-top:2.5em;font-size:clamp(15px,2.2vmin,22px);opacity:.9}
-.row{display:flex;gap:4%;flex:1;min-height:0;align-items:center}
-.row>.text{flex:1}
-.frame{position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);border:1px solid var(--line)}
-.frame iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
-.desk{flex:1;align-self:stretch}
-.phone{border-radius:28px;border:10px solid #1c1c1e;height:100%;aspect-ratio:390/844;flex:none}
-.hint{font-size:clamp(13px,2.2vmin,20px);color:var(--muted);margin:.6em 0 0}
-ul.ticks{list-style:none;padding:0;margin:0}
-ul.ticks li{padding:.4em 0 .4em 1.6em;position:relative;max-width:30em}
-ul.ticks li::before{content:"";position:absolute;left:.1em;top:.75em;width:.7em;height:.38em;border-left:3px solid var(--brand);border-bottom:3px solid var(--brand);transform:rotate(-45deg)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin-top:.5em}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2em}
-.step b{display:block;color:var(--brand);font-size:clamp(22px,4vmin,40px);line-height:1}
-.step p{margin:.5em 0 0}
-.note{margin-top:1.4em;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:.9em 1.1em;max-width:34em}
-.note small{display:block;color:var(--muted);font-size:clamp(11px,1.5vmin,14px)}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;align-items:start}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3em 1.3em 1em;display:flex;flex-direction:column}
-.plan.pick{border:3px solid var(--brand)}
-.plan h3{margin:0;font-size:clamp(18px,3.4vmin,34px)}
-.plan .big{font-size:clamp(26px,5.2vmin,54px);font-weight:800;line-height:1.1;margin:.3em 0 0}
-.plan .per{color:var(--muted);font-size:clamp(14px,2.5vmin,24px);margin:0}
-.plan ul{padding-left:1.1em;margin:.8em 0 0}
-.plan li{font-size:clamp(14px,2.5vmin,24px);margin:.25em 0}
-.tag{display:inline-block;background:var(--brand);color:#fff;border-radius:99px;font-size:clamp(11px,1.5vmin,14px);font-weight:700;padding:.2em .8em;margin-bottom:.6em;align-self:flex-start}
-.foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:8px 14px;color:#bbb;font-size:13px;pointer-events:none}
-.close{background:var(--brand);color:#fff;justify-content:center}
-.close h2{color:#fff}
-.close ol{margin:0;padding-left:1.2em}
-.close li{margin:.4em 0}
-.close .contact{margin-top:1.6em;font-weight:700}
+html,body{margin:0;height:100%;background:#0e0f12;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+.slide{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--paper);display:none;flex-direction:column;padding:calc(4.5*var(--u)) calc(6*var(--u));font-size:calc(2.6*var(--u));line-height:1.45}
+.slide.on{display:flex}
+.kick{font-size:calc(1.7*var(--u));letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brand);margin:0 0 calc(1*var(--u))}
+h1{font-size:calc(7.5*var(--u));line-height:1.05;margin:0 0 calc(2*var(--u))}
+h2{font-size:calc(4.6*var(--u));line-height:1.1;margin:0 0 calc(3*var(--u))}
+p{margin:0 0 calc(1.5*var(--u))}
+.dark{background:var(--brand);color:#fff;justify-content:center}
+.dark .kick{color:#fff;opacity:.75}
+.btn{display:inline-block;margin-top:calc(3*var(--u));background:#fff;color:var(--brand);font-weight:800;text-decoration:none;padding:calc(1.8*var(--u)) calc(3.4*var(--u));border-radius:calc(1.2*var(--u));font-size:calc(2.6*var(--u))}
+.by{margin-top:calc(5*var(--u));opacity:.85;font-size:calc(2.2*var(--u))}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:calc(1.4*var(--u));overflow:hidden;border:1px solid var(--line)}
+th,td{padding:calc(1.15*var(--u)) calc(2*var(--u));text-align:left;border-bottom:1px solid var(--line);font-size:calc(2.2*var(--u))}
+th{font-size:calc(2.5*var(--u));vertical-align:bottom}
+th small{display:block;font-weight:400;color:var(--muted);font-size:calc(1.9*var(--u))}
+th.pro{background:var(--brand);color:#fff}
+th.pro small{color:#fff;opacity:.85}
+.c{text-align:center !important;width:22%}
+td.pro{background:#f3f6fa}
+.y{color:var(--yes);font-weight:800;font-size:calc(2.6*var(--u))}
+.n{color:#b4b0a8}
+tr:last-child td{border-bottom:0}
+.addon{margin-top:calc(2*var(--u));color:var(--muted);font-size:calc(2*var(--u))}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:calc(4*var(--u));align-items:start}
+.col{background:#fff;border:1px solid var(--line);border-radius:calc(1.6*var(--u));padding:calc(3*var(--u)) calc(3.4*var(--u))}
+.col h3{margin:0 0 calc(1.5*var(--u));font-size:calc(3.2*var(--u));color:var(--brand)}
+.col ul{margin:0;padding-left:calc(2.6*var(--u))}
+.col li{margin:0 0 calc(1.2*var(--u))}
+ol.steps{list-style:none;padding:0;margin:0 0 calc(3*var(--u))}
+ol.steps li{display:flex;gap:calc(2.4*var(--u));align-items:center;margin-bottom:calc(2.2*var(--u));font-size:calc(3*var(--u))}
+ol.steps b{flex:none;width:calc(5*var(--u));height:calc(5*var(--u));border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:calc(2.6*var(--u))}
+.contact{font-weight:700;font-size:calc(2.6*var(--u));margin-top:calc(2*var(--u))}
+.foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:6px 12px;color:#9a9a9a;font-size:12px;pointer-events:none}
 </style>
 </head>
 <body>
-<div class="deck" id="deck">
 
-<section class="slide title">
-  <p class="kick">A website for</p>
-  <h1 data-b></h1>
-  <p class="sub" style="font-size:clamp(17px,3vmin,30px);margin:0;opacity:.95">Built so customers in <span data-c></span> can find you, trust you and reach you fast.</p>
+<section class="slide dark">
+  <p class="kick">Prepared for</p>
+  <h1 data-b>Your business</h1>
+  <p style="font-size:calc(3*var(--u));max-width:34em">A website that helps customers in <span data-c>your area</span> find you, trust you and reach you fast.</p>
+  <div><a class="btn" id="open-site" target="_blank" rel="noopener noreferrer">Open your website ↗</a></div>
   <p class="by">Robert · Slated Studio</p>
 </section>
 
 <section class="slide">
-  <p class="kick">Your website</p>
-  <h2>Here's what I made for <span data-b></span></h2>
-  <div class="row">
-    <div class="frame desk" data-frame="1280"></div>
-  </div>
-  <p class="hint">This is live. Click around and scroll with me.</p>
+  <p class="kick">Two plans</p>
+  <h2>Website or Pro</h2>
+  <table>
+    <tr><th></th><th class="c">Website<small>$500 setup + $100/mo</small></th><th class="c pro">Pro<small>$1,000 setup + $299/mo</small></th></tr>
+    <tr><td>Website built around your brand, made for phones</td><td class="c"><span class="y">✓</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Your own domain + hosting</td><td class="c"><span class="y">✓</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Request form (with photos) straight to you</td><td class="c"><span class="y">✓</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Changes and updates included</td><td class="c"><span class="y">✓</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Online booking into your open times</td><td class="c"><span class="n">–</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Instant price estimates from your prices</td><td class="c"><span class="n">–</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Office app: requests, calendar, jobs, customers</td><td class="c"><span class="n">–</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Crew logins + job board</td><td class="c"><span class="n">–</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+    <tr><td>Quote follow-ups + review requests after each job</td><td class="c"><span class="n">–</span></td><td class="c pro"><span class="y">✓</span></td></tr>
+  </table>
+  <p class="addon">Add-on for either plan: an AI receptionist that answers the calls you miss, $500 setup + $250/mo.</p>
 </section>
 
 <section class="slide">
-  <div class="row">
-    <div class="frame phone" data-frame="390"></div>
-    <div class="text">
-      <p class="kick">On a phone</p>
-      <h2>Most of your customers will see it like this</h2>
-      <ul class="ticks">
-        <li>Your number is right at the top. One tap and they're calling you.</li>
-        <li>Your services, your towns and your reviews, all on one screen.</li>
-        <li>A short form for people who'd rather not call.</li>
+  <p class="kick">How it works</p>
+  <h2>What I do, what you do</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>I do</h3>
+      <ul>
+        <li>Design and build the whole site</li>
+        <li>Set up your domain, hosting and forms</li>
+        <li>Set up booking and your office app (Pro)</li>
+        <li>Test everything before it goes live</li>
+        <li>Make your changes. Small ones are free, done in 3 business days</li>
+        <li>Keep it running and up to date</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>You do</h3>
+      <ul>
+        <li>Pick a plan and pay the setup</li>
+        <li>Fill out a short form on your phone (about 5 minutes): logo, photos, services, towns, hours</li>
+        <li>Look over the site and tell me what to change</li>
+        <li>Answer your new customers</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kick">How it gets you jobs</p>
-  <h2>When someone needs <span data-job>a job done</span></h2>
-  <div class="steps">
-    <div class="step"><b>1</b><p>They tap Call, or fill out the form with their name, number, address and what they need. They can add photos.</p></div>
-    <div class="step"><b>2</b><p>You get an email right away, and it's saved on your own page so nothing gets lost.</p></div>
-    <div class="step"><b>3</b><p>You call them back with everything in front of you.</p></div>
-  </div>
-  <div class="note"><small>Example of what you'd get</small><b>New request: Mike Johnson</b><br><span data-sample></span> · (865) 555-0142</div>
-</section>
-
-<section class="slide" data-only="estimate">
-  <p class="kick">Instant estimate</p>
-  <h2>Customers can see a price range before they call</h2>
-  <div class="row">
-    <div class="text">
-      <ul class="ticks">
-        <li>They pick what they need on your site.</li>
-        <li>They see a range from <b>your</b> prices, never made-up ones.</li>
-        <li>They send it to you with their details, ready to book.</li>
-        <li>Fewer calls from people who just want a number.</li>
-      </ul>
-    </div>
-    <div class="frame phone" data-frame="390" data-hash="#estimate"></div>
-  </div>
-</section>
-
-<section class="slide">
-  <p class="kick">Optional</p>
-  <h2>Never miss a call while you're on a job</h2>
-  <div class="row">
-    <div class="text">
-      <ul class="ticks">
-        <li>When you can't pick up, an AI assistant answers for <span data-b></span>.</li>
-        <li>It says it's an AI, takes their name, number, address and the job.</li>
-        <li>It can give a price range from your prices and book a visit into your open times.</li>
-        <li>Spam and sales calls get cut off. You get a phone notification for every real call.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <p class="kick">What it costs</p>
-  <h2>Simple monthly plans. I handle everything.</h2>
-  <div class="prices">
-    <div class="plan">
-      <h3>Website</h3>
-      <p class="big">$500</p><p class="per">setup, then $100 a month</p>
-      <ul><li>This site on your own domain</li><li>Request form to your email</li><li>Hosting, updates and changes</li></ul>
-    </div>
-    <div class="plan pick">
-      <span class="tag">Most popular</span>
-      <h3>Win more jobs</h3>
-      <p class="big">$1,000</p><p class="per">setup, then $299 a month</p>
-      <ul><li>Everything in Website</li><li>Your office app: requests, calendar, jobs, customers</li><li>Online booking + instant estimates</li></ul>
-    </div>
-    <div class="plan">
-      <h3>AI receptionist</h3>
-      <p class="big">$500</p><p class="per">setup, then $250 a month</p>
-      <ul><li>Answers the calls you miss, 24/7</li><li>Books visits, filters spam</li><li>Add it to any plan</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="slide close">
-  <p class="kick" style="color:#fff;opacity:.8">Next steps</p>
+<section class="slide dark">
+  <p class="kick">Next steps</p>
   <h2>Live in about a week</h2>
-  <ol>
-    <li>You say yes and I send a secure payment link.</li>
-    <li>You send your logo, photos and services from your phone (about 5 minutes).</li>
-    <li>I finish the site and put it on your own domain. You check it, and I make your changes.</li>
+  <ol class="steps">
+    <li><b>1</b>You say yes and I send a secure payment link.</li>
+    <li><b>2</b>You fill out the short form from your phone.</li>
+    <li><b>3</b>I finish your site, you check it, and it goes live on your domain.</li>
   </ol>
   <p class="contact">Robert · (865) 345-3670 · robert@slatedstudio.com</p>
 </section>
 
-</div>
 <div class="foot"><span id="count"></span><span>← → to move · F for full screen</span></div>
 <script>
 (() => {
   const q = new URLSearchParams(location.search);
   const folder = (q.get('d') || '').replace(/[^a-z0-9-]/gi, '');
-  const biz = q.get('b') || 'Your business', city = q.get('c') || 'your area', trade = (q.get('t') || '').toLowerCase();
-  const site = folder ? `${location.origin}/${folder}/` : '';
-  const JOBS = {tree_service: 'a tree taken down', roofing: 'a roof looked at', plumbing: 'a plumber', hvac: 'their AC or heat fixed',
-    landscaping: 'yard work', house_cleaning: 'a house cleaned', auto_detailing: 'their car detailed', concrete: 'concrete work',
-    fence: 'a new fence', painting: 'a paint job', pressure_washing: 'something pressure washed', electrical: 'an electrician',
-    garage_door: 'a garage door fixed', junk_removal: 'junk hauled off', handyman: 'a repair done'};
-  const SAMPLE = {tree_service: 'Two oak trees close to the house, wants them down', roofing: 'Leak over the kitchen after the storm',
-    plumbing: 'Water heater leaking in the garage', hvac: 'AC blowing warm air', landscaping: 'Weekly mowing + spring cleanup',
-    house_cleaning: '3 bed, 2 bath deep clean', auto_detailing: 'Full detail on an SUV', concrete: 'New driveway, about 20 by 40 ft',
-    fence: '150 ft wood privacy fence', painting: 'Outside of a 2-story house', pressure_washing: 'Driveway and back patio'};
-  document.title = biz + ': website walkthrough';
+  const biz = q.get('b') || 'Your business';
+  document.title = biz + ': website plans';
   document.querySelectorAll('[data-b]').forEach(e => e.textContent = biz);
-  document.querySelectorAll('[data-c]').forEach(e => e.textContent = city);
-  document.querySelectorAll('[data-job]').forEach(e => e.textContent = JOBS[trade] || 'a job done');
-  document.querySelectorAll('[data-sample]').forEach(e => e.textContent = SAMPLE[trade] || 'Wants a quote this week');
+  document.querySelectorAll('[data-c]').forEach(e => e.textContent = q.get('c') || 'your area');
+  const open = document.getElementById('open-site');
+  if (folder) open.href = `${location.origin}/${folder}/`; else open.remove();
 
-  // Live demo frames, drawn at real width and scaled down to fit the slide.
-  const frames = [...document.querySelectorAll('[data-frame]')];
-  for (const box of frames) {
-    if (!site) { box.innerHTML = '<p style="padding:1em">No demo link.</p>'; continue; }
-    const f = document.createElement('iframe');
-    f.src = site + (box.dataset.hash || ''); f.title = biz + ' website';
-    box.appendChild(f);
-  }
-  function fit() {
-    for (const box of frames) {
-      const f = box.querySelector('iframe'); if (!f) continue;
-      const w = +box.dataset.frame, s = box.clientWidth / w;
-      f.style.width = w + 'px'; f.style.height = box.clientHeight / s + 'px'; f.style.transform = `scale(${s})`;
-    }
-  }
-
-  let slides = [...document.querySelectorAll('.slide')], i = 0;
+  const slides = [...document.querySelectorAll('.slide')]; let i = 0;
   const show = n => {
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     document.getElementById('count').textContent = `${i + 1} / ${slides.length}`;
-    fit();
   };
-  const key = e => {
+  addEventListener('keydown', e => {
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
     else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  };
-  addEventListener('keydown', key);
-  // Arrows keep working after clicking inside the live site (same origin).
-  frames.forEach(b => { const f = b.querySelector('iframe'); f && f.addEventListener('load', () => {
-    try { f.contentWindow.addEventListener('keydown', e => { if (e.key.startsWith('Arrow') && !/input|textarea|select/i.test(e.target.tagName)) key(e); }); } catch (_) {}
-  }); });
-  document.getElementById('deck').addEventListener('click', e => { if (e.target.closest('.frame,a,button')) return; show(i + (e.clientX < innerWidth / 3 ? -1 : 1)); });
-  addEventListener('resize', fit);
-
-  // Brand color + "has an instant estimate" come from the demo page itself.
-  if (site) fetch(site).then(r => r.text()).then(html => {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const hasEstimate = /instant estimate/i.test(html);
-    if (!hasEstimate) { slides = slides.filter(s => s.dataset.only !== 'estimate'); document.querySelector('[data-only=estimate]').remove(); show(i); }
-    const first = frames[0] && frames[0].querySelector('iframe');
-    first && first.addEventListener('load', () => {
-      try {
-        const cs = getComputedStyle(first.contentDocument.body);
-        const c = (cs.getPropertyValue('--brand') || getComputedStyle(first.contentDocument.documentElement).getPropertyValue('--brand')).trim();
-        if (c) document.documentElement.style.setProperty('--brand', c);
-      } catch (_) {}
-    });
-  }).catch(() => {});
+  });
+  addEventListener('click', e => { if (!e.target.closest('a')) show(i + (e.clientX < innerWidth / 3 ? -1 : 1)); });
   show(0);
 })();
 </script>
