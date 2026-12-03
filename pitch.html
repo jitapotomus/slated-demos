@@ -6,7 +6,7 @@
 <title>Website plans</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- Short screen-share deck for Zoom. Link: pitch.html?d=<demo folder>&b=<business>&c=<city>
+<!-- Website screen-share deck for Zoom, same for every business (the AI receptionist deck is pitch-ai.html).
      Arrows / space / click = next, F = full screen. -->
 <style>
 :root{--u:min(.5625vw,1vh);--brand:#1f3a5f;--ink:#15171c;--muted:#5c6170;--paper:#f6f4f0;--line:#e2ded7;--yes:#1f7a4a}
@@ -50,10 +50,9 @@ ol.steps b{flex:none;width:calc(5*var(--u));height:calc(5*var(--u));border-radiu
 <body>
 
 <section class="slide dark">
-  <p class="kick">Prepared for</p>
-  <h1 data-b>Your business</h1>
-  <p style="font-size:calc(3*var(--u));max-width:34em">A website that helps customers in <span data-c>your area</span> find you, trust you and reach you fast.</p>
-  <div><a class="btn" id="open-site" target="_blank" rel="noopener noreferrer">Open your website ↗</a></div>
+  <p class="kick">Slated Studio</p>
+  <h1>A website that brings you jobs</h1>
+  <p style="font-size:calc(3*var(--u));max-width:34em">Built so customers can find you, trust you and reach you fast, from any phone.</p>
   <p class="by">Robert · Slated Studio</p>
 </section>
 
@@ -116,15 +115,6 @@ ol.steps b{flex:none;width:calc(5*var(--u));height:calc(5*var(--u));border-radiu
 <div class="foot"><span id="count"></span><span>← → to move · F for full screen</span></div>
 <script>
 (() => {
-  const q = new URLSearchParams(location.search);
-  const folder = (q.get('d') || '').replace(/[^a-z0-9-]/gi, '');
-  const biz = q.get('b') || 'Your business';
-  document.title = biz + ': website plans';
-  document.querySelectorAll('[data-b]').forEach(e => e.textContent = biz);
-  document.querySelectorAll('[data-c]').forEach(e => e.textContent = q.get('c') || 'your area');
-  const open = document.getElementById('open-site');
-  if (folder) open.href = `${location.origin}/${folder}/`; else open.remove();
-
   const slides = [...document.querySelectorAll('.slide')]; let i = 0;
   const show = n => {
     i = Math.max(0, Math.min(slides.length - 1, n));
