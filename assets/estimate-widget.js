@@ -107,6 +107,12 @@ if (panel) {
         if(key==='day') {input.min=new Date(Date.now()-86400000).toISOString().slice(0,10);input.max=new Date(Date.now()+120*86400000).toISOString().slice(0,10);}
         input.addEventListener('input',()=>{contacts[key]=input.value;});row.append(input);content.append(row);
       }
+      // Call/text permission (before the marketing box): unticked, not required. The Worker saves its own copy of the words.
+      const call=el('label','',{class:'estimate-consent'}), ctick=el('input','',{type:'checkbox',name:'call_consent'});
+      ctick.checked=contacts.call_consent==='yes';
+      ctick.addEventListener('change',()=>{if(ctick.checked)contacts.call_consent='yes';else delete contacts.call_consent;});
+      call.append(ctick,el('span','OK to call or text me about this request, including by an automated assistant. (Not for ads.)'));
+      content.append(call);
       // Marketing permission: unticked, full wording, not required (the Worker saves its own copy of the words).
       const consent=el('label','',{class:'estimate-consent'}), tick=el('input','',{type:'checkbox',name:'consent'});
       tick.checked=contacts.consent==='yes';

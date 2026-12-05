@@ -10,7 +10,8 @@ window.bookingReceiptText = (form, data, values, amount='') => {
 };
 function receivedScreen(form,data,values) {
   const title=document.createElement('h2'), text=document.createElement('p');title.textContent='Received!';text.textContent=window.bookingReceiptText(form,data,values);
-  if(data.booked)text.textContent+=` You're booked for ${data.booked} (${data.zone}).`;
+  if(data.penciled)text.textContent+=' '+data.penciled;
+  else if(data.booked)text.textContent+=` You're booked for ${data.booked} (${data.zone}).`;
   form.replaceChildren(title,text);form.classList.add('booking-received');
   const phone=data.phone || form.dataset.phone;
   if(phone){const link=document.createElement('a');link.href='tel:'+phone.replace(/[^+0-9]/g,'');link.textContent='Call '+phone;form.append(link);}
@@ -101,6 +102,10 @@ window.consentWording = business => `Yes, ${business} may send me reminders and 
 function addConsentField(form) {
   const submit = form.querySelector('button[type="submit"]');
   if (form.dataset.v2 !== 'true' || !submit || form.querySelector('input[name="consent"]')) return;
+  const call = document.createElement('label'), cbox = document.createElement('input'), ctext = document.createElement('span');
+  call.className = 'consent-pick'; Object.assign(cbox, {type: 'checkbox', name: 'call_consent', value: 'yes'});
+  ctext.textContent = 'OK to call or text me about this request, including by an automated assistant. (Not for ads.)';
+  call.append(cbox, ctext); submit.before(call);
   const label = document.createElement('label'), box = document.createElement('input'), text = document.createElement('span');
   label.className = 'consent-pick'; Object.assign(box, {type: 'checkbox', name: 'consent', value: 'yes'});
   text.textContent = window.consentWording(form.dataset.business || 'this business');
