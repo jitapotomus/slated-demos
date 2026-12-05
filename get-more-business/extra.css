@@ -1,0 +1,32 @@
+/* Get More Business: steps band, feature grid, deal + form. Extends the Stack sales page style. */
+.gm-band{background:var(--forest);color:#fff;padding:clamp(70px,9vw,120px) 0}
+.gm-steps h2{color:#fff}
+.gm-steps ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gm-steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px}
+.gm-steps li b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--ink);font:700 22px var(--head);margin-bottom:16px}
+.gm-steps h3{font-size:34px;margin-bottom:8px}
+.gm-steps p{margin:0;color:#d8e6dc}
+.gm-get{padding:clamp(70px,9vw,120px) var(--gut)}
+.gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.gm-grid article{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.gm-grid article:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(15,31,23,.5)}
+.gm-grid h3{font-size:30px;margin-bottom:10px;color:var(--forest)}
+.gm-grid p{margin:0;color:var(--mute)}
+.gm-deal{background:var(--soft);padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line)}
+.gm-deal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.gm-price{display:flex;align-items:baseline;gap:6px;margin:18px 0 10px}
+.gm-price b{font:700 clamp(72px,9vw,112px)/1 var(--head);color:var(--forest)}
+.gm-price span{font-size:20px;color:var(--mute)}
+.gm-offer ul{margin:0 0 18px;padding-left:22px}.gm-offer li{margin:8px 0}
+.gm-small{font-size:14px;color:var(--mute);margin:10px 0 0}
+.gm-form{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;gap:12px;box-shadow:0 30px 60px -40px rgba(15,31,23,.45)}
+.gm-form h3{font-size:36px;color:var(--forest)}
+.gm-form input,.gm-form select,.gm-form textarea{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #cdd7cf;border-radius:12px;width:100%;background:#fff}
+.gm-form button{font:700 18px var(--body);background:var(--forest);color:#fff;border:0;border-radius:999px;padding:17px;cursor:pointer;transition:background .2s,transform .15s}
+.gm-form button:hover{background:var(--forest-2)}.gm-form button:active{transform:scale(.98)}
+.booking-hp{position:absolute;left:-9999px}
+.consent-pick{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute)}.consent-pick input{width:auto;margin-top:3px}
+.form-result{font-weight:600;color:var(--forest)}
+.gm-foot{padding:28px var(--gut) 40px;color:var(--mute);font-size:14px}
+@media(max-width:860px){.gm-steps ol,.gm-grid,.gm-deal-grid{grid-template-columns:1fr}}
+.btn.ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}.btn.ghost:hover{background:var(--forest);color:#fff}
