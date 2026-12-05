@@ -1,0 +1,27 @@
+:root{--g:#1f4d3a;--g2:#2f6b52;--ink:#16211c;--mute:#5c6b63;--sand:#f3efe6;--acc:#d9822b}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.sample{background:#111;color:#fff;font-size:13px;text-align:center;padding:6px}
+.top{background:var(--g);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.logo{font-size:20px}.logo span{color:#bfe3cf;font-weight:600}
+.call{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:8px;padding:8px 12px}
+.hero{background:linear-gradient(180deg,var(--g) 0,var(--g2) 100%);color:#fff;padding:40px 0 56px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:10px 0 14px}
+.lede{font-size:19px;color:#e2efe8;max-width:34em}
+.ticks{padding-left:20px}.ticks li{margin:6px 0}
+.card{background:#fff;color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{margin:0 0 4px;font-size:22px}
+.card input,.card select,.card textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfd8d3;border-radius:8px;width:100%}
+.card button{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:13px;cursor:pointer}
+.booking-hp{position:absolute;left:-9999px}
+.consent-pick{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute)}
+.consent-pick input{width:auto;margin-top:3px}
+.form-result{font-weight:600}
+.how{background:var(--sand);padding:36px 0}
+.how ol{padding-left:22px}.how li{margin:8px 0}
+.note{color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:14px;padding:20px 18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
