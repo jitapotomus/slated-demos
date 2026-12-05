@@ -2,7 +2,7 @@
 window.bookingReceiptText = (form, data, values, amount='') => {
   if (!form.dataset.endpoint) return `This is a sample. Nothing was sent or saved. On your live site, ${form.dataset.business} would receive your request${amount ? ' and estimate of '+amount : ''}.`;
   const first=(values.name || 'there').trim().split(/\s+/)[0];
-  let text=`Thanks, ${first}! ${form.dataset.business} got your request${amount ? ' and your estimate of '+amount : ''}. You'll hear back within ${data.response_time || '1 to 3 business days'}.`;
+  let text=`Thanks, ${first}! ${form.dataset.business} got your request${amount ? ' and your estimate of '+amount : ''}. ${data.callback || `You'll hear back within ${data.response_time || '1 to 3 business days'}.`}`;
   if(data.confirmation_email) text+=form.dataset.demo==='true' ? ' Demo: we emailed the copy to Slated Studio.' : ' We also emailed you a copy.';
   else if(form.dataset.demo==='true')text+=' (Demo: this went to Slated Studio.)';
   if(data.duplicate)text+=' Your request was already received; no second request was created.';
@@ -111,11 +111,21 @@ function addConsentField(form) {
   text.textContent = window.consentWording(form.dataset.business || 'this business');
   label.append(box, text); submit.before(label);
 }
+// Phone box: digits only, shown as 865-345-3670 (founder 2026-12-05). A leading US 1 is dropped.
+function phoneMask(form) {
+  const input = form.querySelector('input[name="phone"]'); if (!input) return;
+  input.setAttribute('inputmode', 'numeric');  // no maxLength: it would cut a pasted +1 (865) number before we clean it
+  input.addEventListener('input', () => {
+    let d = input.value.replace(/\D/g, ''); if (d.length > 10 && d[0] === '1') d = d.slice(1); d = d.slice(0, 10);
+    input.value = d.length > 6 ? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0,3)}-${d.slice(3)}` : d;
+  });
+}
 document.querySelectorAll('form.demo-form').forEach(form => {
   if (form.dataset.native) return;
   if (form.dataset.slots === 'true' && form.dataset.endpoint) slotPicker(form);
   addPhotoField(form);
   addConsentField(form);
+  phoneMask(form);
   const loaded = Date.now();
   form.elements.namedItem('t').value = String(loaded);
   const button = form.querySelector('button[type="submit"]');
