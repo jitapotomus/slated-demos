@@ -1,0 +1,125 @@
+/* 5 Star Carpet Cleaning Service. No brand found; logo made from the name: a gold star filled with fresh vacuum
+   lines on a plum tile. plum #3a1d3b, gold #e8b04a (action, plum text), light gold #f6d48a, oatmeal #f1e9dd,
+   carpet #e4d7c3 (all OURS). Signature: a carpet band you can drag across to leave fresh vacuum lines.
+   Careful: "5 Star" is their NAME, never shown as a rating. */
+:root{--plum:#3a1d3b;--plum2:#2a142b;--plum3:#4c2a4d;--gold:#e8b04a;--gold-d:#d39a30;--gold-l:#f6d48a;--oat:#f1e9dd;--carpet:#e4d7c3;--ink:#2a1f2a;--mute:#625662;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--serif:'DM Serif Display',Georgia,serif;--sans:'Albert Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 18px/1.6 var(--sans);color:var(--ink);background:var(--oat);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sample{margin:0;background:var(--plum2);color:#d9cbd8;font-size:13px;text-align:center;padding:7px 16px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--oat);transition:box-shadow .3s}
+.top.solid{box-shadow:0 8px 24px rgba(58,29,59,.12)}
+.top-in{display:flex;align-items:center;gap:32px;height:84px}
+.brand img{height:52px;width:auto}
+.top nav{display:flex;gap:28px;margin-left:auto;font:600 16px/1 var(--sans)}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--plum3)}
+.top-call{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:var(--oat);text-decoration:none;font:700 17px/1 var(--sans);padding:14px 20px;border-radius:12px}
+.top-call:hover{background:var(--plum3)}
+
+/* hero: plum half edge to edge, photo half edge to edge */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(680px,calc(100vh - 116px));background:var(--plum)}
+.hero-copy{display:flex;align-items:center;justify-content:flex-end;color:var(--oat)}
+.hero-text{width:min(100%,600px);padding:64px clamp(28px,5vw,72px) 64px var(--gut)}
+.hero h1{font-size:clamp(50px,5.6vw,84px)}
+.lede{font-size:20px;line-height:1.55;margin:24px 0 34px;max-width:30ch;color:#e3d6e1}
+.acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--plum);text-decoration:none;font:700 20px/1 var(--sans);padding:19px 26px;border-radius:12px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold-d);transform:translateY(-1px)}
+.link{display:inline-flex;align-items:center;gap:8px;font:700 18px/1 var(--sans);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:4px}
+.link:hover{color:var(--gold)}
+.hero-pic{width:100%;height:100%;object-fit:cover;object-position:78% 80%}
+
+/* the carpet band */
+.lines{position:relative;height:clamp(380px,40vw,480px);background:var(--carpet);overflow:hidden;touch-action:pan-y;cursor:crosshair}
+#carpet{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lines-in{position:relative;height:100%;display:flex;align-items:center;pointer-events:none}
+.lines-card{background:var(--plum);color:var(--oat);padding:34px 36px;border-radius:18px;max-width:420px;box-shadow:0 20px 50px rgba(42,20,43,.25);pointer-events:auto}
+.lines h2{font-size:clamp(30px,3.2vw,42px)}
+.lines-card p{margin:14px 0 0;color:var(--gold-l);font-weight:600}
+
+/* rooms picker */
+.rooms{padding:clamp(72px,9vw,112px) 0}
+.rooms-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,80px);align-items:center}
+.rooms h2{font-size:clamp(42px,4.8vw,66px);color:var(--plum)}
+.sub{color:var(--mute);margin:14px 0 28px}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.picks a{display:flex;align-items:center;gap:16px;padding:20px 22px;background:#fff;border-radius:14px;text-decoration:none;font:400 clamp(22px,2.2vw,28px)/1.15 var(--serif);color:var(--plum);transition:background .2s,transform .2s}
+.picks a:hover{background:var(--plum);color:var(--oat);transform:translateX(4px)}
+.picks .st{color:var(--gold);font-size:22px}
+.picks .ar{margin-left:auto;font-size:22px;color:var(--plum3)}
+.picks a:hover .ar{color:var(--gold)}
+.rooms-pic{margin:0}
+.rooms-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 18px 18px}
+
+/* request */
+.request{background:var(--plum);color:var(--oat);padding:clamp(72px,9vw,112px) 0}
+.req-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,80px);align-items:start}
+.request h2{font-size:clamp(42px,4.8vw,66px)}
+.req-copy p{color:#d9cbd8;margin:18px 0 24px;max-width:32ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:400 40px/1 var(--serif);color:var(--gold);text-decoration:none}
+.req-copy .addr{margin:12px 0 0;font-size:16px}
+.f{display:grid;gap:16px;background:var(--oat);color:var(--ink);padding:32px;border-radius:18px}
+.f label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1.5px solid #d6c8b3;border-radius:10px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--plum3);outline:none;box-shadow:0 0 0 3px rgba(232,176,74,.35)}
+.f button[type=submit]{font:700 20px/1 var(--sans);background:var(--gold);color:var(--plum);border:0;border-radius:12px;padding:19px;cursor:pointer}
+.f button[type=submit]:hover{background:var(--gold-d)}
+.f .photo-pick input{padding:8px}
+.f .photo-pick[data-note]::after{content:attr(data-note);font-weight:400}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600;color:var(--plum3)}
+.booking-received h2{font-size:40px}
+.booking-received a{color:var(--plum3);font-weight:700}
+
+footer{background:var(--plum2);color:#bfaebd;padding:52px 0 28px;font-size:15px}
+.foot-in{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+footer .brand img{height:58px}
+.foot-nap{display:grid;gap:6px;justify-items:end;text-align:right}
+.foot-nap a{font:400 32px/1 var(--serif);color:#fff;text-decoration:none}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #47294a;font-size:13px}
+.credit span{opacity:.5;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-pic{order:-1;height:300px}
+  .hero-copy{justify-content:flex-start}
+  .hero-text{width:100%;padding:36px var(--gut) 48px}
+  .rooms-in,.req-in{grid-template-columns:minmax(0,1fr)}
+  .rooms-pic{display:none}
+}
+@media (max-width:640px){
+  .top-in{height:68px;justify-content:space-between}
+  .brand img{height:38px}
+  .top-call{background:transparent;color:var(--plum);border:2px solid var(--plum);padding:8px 12px;font-size:15px}
+  .hero-pic{height:220px}
+  .hero-text{padding-top:28px}
+  .hero h1{font-size:clamp(42px,12vw,56px)}
+  .lede{font-size:18px;margin:16px 0 24px}
+  .btn{width:100%;justify-content:center}
+  .lines{height:400px}
+  .lines-in{align-items:flex-end;padding-bottom:20px}
+  .lines-card{padding:24px}
+  .picks a{padding:16px 16px;font-size:21px}
+  .f{padding:22px 18px}.f .two{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start;text-align:left}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--plum);font:700 19px/1 var(--sans);text-decoration:none;padding:16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(150%);transition:transform .3s}
+  .callbar.on{transform:none}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
