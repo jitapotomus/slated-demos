@@ -1,0 +1,129 @@
+/* Alpha Fencing Solutions: logo green #1fb36a, dark green #1c4a35, cream #ece6d0 (theirs); off-white + ink (ours). */
+:root{--green:#1fb36a;--dark:#1c4a35;--dark2:#143627;--cream:#ece6d0;--paper:#fbfaf5;--ink:#13241b;--mute:#4e5c54;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--head:'Outfit',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 17px/1.65 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.sample{margin:0;background:var(--dark2);color:#d3e2d8;font-size:13px;text-align:center;padding:7px 16px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid #e3e0d2;transition:box-shadow .3s}
+.top.solid{box-shadow:0 8px 24px rgba(20,54,39,.1)}
+.top-in{display:flex;align-items:center;gap:30px;height:80px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--dark)}
+.brand svg{width:64px;height:54px}
+.brand span{font:800 16px/1.05 var(--head);letter-spacing:.02em}
+.top nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none;color:var(--dark)}
+.top nav a:hover{color:var(--green)}
+.top-call{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px}
+.top-call:hover{background:var(--dark2)}
+
+/* hero: photo framed as a house, like their fence-house logo */
+.hero{background:var(--cream);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:end;min-height:calc(100vh - 112px);max-height:780px;padding-top:56px}
+.hero-copy{padding-bottom:clamp(56px,8vh,96px);align-self:center}
+.place{margin:0 0 16px;font-weight:700;color:#2b7a52;font-size:16px}
+.hero h1{font-size:clamp(44px,5.4vw,80px);color:var(--dark)}
+.lede{font-size:20px;line-height:1.55;margin:22px 0 32px;max-width:32ch;color:#33463b}
+.acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:#fff;text-decoration:none;font:700 18px/1 var(--head);padding:18px 26px;border-radius:12px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--dark2);transform:translateY(-1px)}
+.link{font-weight:700;color:var(--dark);text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:6px}
+.hero-house{position:relative;aspect-ratio:5/6;max-height:640px;justify-self:end;width:100%;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);animation:rise 1s cubic-bezier(.2,.7,.1,1) both}
+.hero-house img{width:100%;height:100%;object-fit:cover;object-position:55% 60%}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+
+/* fence band */
+.build{position:relative;background:var(--dark);color:#fff;padding:clamp(72px,9vw,112px) 0 0;overflow:hidden}
+.build-in{position:relative;z-index:2;padding-bottom:250px}
+.build blockquote{margin:0;font:700 clamp(28px,3.4vw,48px)/1.15 var(--head);letter-spacing:-.02em;max-width:22em}
+.build p{margin:18px 0 0;color:#a9c9b6}
+.fence{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px;z-index:1}
+.board{fill:var(--green);transform:translateY(230px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.build.up .board{transform:none}
+.rail{fill:var(--green);opacity:0;transition:opacity .4s 1.2s}
+.nail{fill:#fff;opacity:0;transition:opacity .4s 1.4s}
+.build.up .rail,.build.up .nail{opacity:1}
+
+/* three boards of different heights, like the logo */
+.why{padding:clamp(72px,10vw,128px) 0}
+.why h2{font-size:clamp(36px,4.2vw,58px);color:var(--dark);max-width:13em}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;margin-top:56px}
+.b .ph{overflow:hidden;border-radius:4px 4px 0 0}
+.b1 .ph,.b3 .ph{height:400px}
+.b2 .ph{height:500px}
+.b .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.b:hover .ph img{transform:scale(1.04)}
+.b h3{font-size:30px;color:var(--dark);margin:22px 0 8px;padding-top:16px;border-top:6px solid var(--green)}
+.b p{margin:0;color:var(--mute);max-width:30ch}
+
+/* quote form */
+.quote{background:var(--cream);padding:clamp(72px,10vw,120px) 0}
+.q-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,88px);align-items:start}
+.quote h2{font-size:clamp(36px,4.2vw,56px);color:var(--dark)}
+.q-copy p{font-size:18px;margin:22px 0 10px;font-weight:600}
+.q-copy ul{margin:0 0 30px;padding:0;list-style:none;display:grid;gap:8px}
+.q-copy li{display:flex;gap:12px;align-items:baseline;color:#33463b}
+.q-copy li::before{content:"";width:8px;height:16px;background:var(--green);flex:none;transform:translateY(2px)}
+.q-phone{display:inline-flex;align-items:center;gap:10px;font:800 30px/1 var(--head);color:var(--dark);text-decoration:none}
+.f{display:grid;gap:16px;background:#fff;padding:32px;border-radius:16px;box-shadow:0 30px 60px -30px rgba(20,54,39,.35)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--dark)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1.5px solid #cfd8d2;border-radius:10px;background:var(--paper);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(31,179,106,.22)}
+.f button[type=submit]{font:700 18px/1 var(--head);background:var(--dark);color:#fff;border:0;border-radius:12px;padding:18px;cursor:pointer}
+.f button[type=submit]:hover{background:var(--dark2)}
+.f .photo-pick input{padding:8px}
+.f .photo-pick[data-note]::after{content:attr(data-note);font-weight:400}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600;color:var(--dark)}
+.booking-received h2{font-size:34px;color:var(--dark)}
+.booking-received a{color:var(--dark);font-weight:700}
+
+footer{background:var(--dark2);color:#b7cdbf;padding:52px 0 28px;font-size:15px}
+.foot-in{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+.brand.light{color:#fff}
+.foot-in div{display:grid;gap:6px;justify-items:end;text-align:right}
+.foot-in div a{color:#fff;text-decoration:none}
+.foot-in div a:first-child{font:800 24px/1 var(--head)}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #2a4a3a;font-size:13px}
+.credit span{opacity:.5;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero-in{grid-template-columns:minmax(0,1fr);min-height:0;max-height:none;padding-top:28px;gap:0}
+  .hero-house{order:-1;aspect-ratio:auto;height:260px;max-width:420px;justify-self:center;clip-path:polygon(0 34%,50% 0,100% 34%,100% 100%,0 100%)}
+  .hero-copy{padding:28px 0 52px}
+  .boards{grid-template-columns:minmax(0,1fr);gap:40px}
+  .b1 .ph,.b2 .ph,.b3 .ph{height:260px}
+  .q-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .top-in{height:66px;justify-content:space-between}
+  .brand svg{width:50px;height:42px}.brand span{font-size:14px}
+  .top-call{background:transparent;color:var(--dark);border:2px solid var(--dark);padding:8px 13px;font-size:14px}
+  .top-call span{display:none}.top-call::after{content:"Call"}
+  .hero-house{height:200px}
+  .hero h1{font-size:clamp(34px,9.6vw,46px)}
+  .lede{font-size:18px;margin:16px 0 24px}
+  .btn{width:100%;justify-content:center}
+  .build-in{padding-bottom:190px}
+  .fence{height:170px}
+  .f{padding:22px 18px}.f .two{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}.foot-in div{justify-items:start;text-align:left}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--dark);color:#fff;font-weight:700;text-decoration:none;padding:15px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(150%);transition:transform .3s}
+  .callbar.on{transform:none}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
