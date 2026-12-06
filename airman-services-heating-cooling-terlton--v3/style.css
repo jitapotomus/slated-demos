@@ -153,3 +153,9 @@ footer{background:var(--ink);color:#c9cfdb;padding:56px 0 96px}
   .roof path{animation:none;stroke-dashoffset:0}
   .ring .arc{transition:none}
 }
+
+/* readable header logo (founder 2026-12-06: logo + its small text too small) */
+header div.wrap.hdr-in > a.brand:nth-of-type(1) > img{height:54px!important;width:auto!important;max-width:none!important}
+header div.wrap.hdr-in > a.brand:nth-of-type(1) > span > i{font-size:14px!important}
+@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
+@media(max-width:600px){header div.wrap.hdr-in > a.brand:nth-of-type(1) > img{height:48px!important;width:auto!important;max-width:none!important}}

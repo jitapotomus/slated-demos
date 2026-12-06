@@ -156,3 +156,8 @@ footer{background:#0d0619;color:var(--mute);padding:52px 0 28px;font-size:15px}
   footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* readable header logo (founder 2026-12-06: logo + its small text too small) */
+header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:81px!important;width:auto!important;max-width:none!important}
+@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
+@media(max-width:600px){header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:69px!important;width:auto!important;max-width:none!important}}

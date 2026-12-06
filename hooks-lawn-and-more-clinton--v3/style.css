@@ -151,3 +151,6 @@ footer{background:var(--ink);color:#c9cdbf;padding:56px 0 30px;font-size:15px}
   footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* readable header logo (founder 2026-12-06: logo + its small text too small) */
+@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}

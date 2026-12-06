@@ -141,3 +141,6 @@ footer{background:var(--soft);padding:56px 0 96px;border-top:1px solid #1c2130}
   #fence *{animation:none!important}
 }
 #fence .stain,#fence .slide{transform-box:fill-box;transform-origin:left center}
+
+/* readable header logo (founder 2026-12-06: logo + its small text too small) */
+@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
