@@ -1,0 +1,185 @@
+/* Legacy Tree & Crane (Luther, OK). From THEIR Facebook badge: black ground, crane yellow, chrome lettering, oak green.
+   Ours: bark paper #efe9dc for the light band, lighter leaf green. Type: Teko (heavy equipment caps) + Hanken Grotesk.
+   Motif: the crane's hook and load line. Moment: scroll-driven crane pick (see main.js). */
+:root{--blk:#0b0b0a;--blk2:#171715;--yel:#f2c200;--yel-d:#d9ad00;--chrome:#c9ccd1;--oak:#2f5d2a;--leaf:#4f7d3f;
+  --paper:#efe9dc;--ink:#14130f;--mute:#5d584d;--line:#d8d0bf;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--d:'Teko',Impact,sans-serif;--b:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 18px/1.6 var(--b);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure,blockquote{margin:0}
+.sprite{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--d);font-weight:600;line-height:.9;letter-spacing:0;margin:0;text-transform:uppercase;text-wrap:balance}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+.sample{margin:0;background:#000;color:#a9a69e;font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #222}
+
+/* header: black like the badge ground, chrome name, yellow sub-line */
+.hdr{position:sticky;top:0;z-index:20;background:var(--blk);color:#fff;transition:box-shadow .3s}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yel);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.hdr.solid::after{transform:none}
+.hdr-in{display:flex;align-items:center;gap:32px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:58px;height:58px}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:600 40px/.8 var(--d);text-transform:uppercase;color:var(--chrome);letter-spacing:.02em}
+.b-t small{font:600 15px/1 var(--b);color:var(--yel);letter-spacing:.08em;text-transform:uppercase;margin-top:2px;white-space:nowrap}
+.hdr nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.hdr nav a{text-decoration:none;color:#ddd}
+.hdr nav a:hover{color:var(--yel)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:var(--blk);text-decoration:none;font:700 17px var(--b);padding:12px 20px;border-radius:3px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:#fff}
+.hdr-call .s{display:none}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active{transform:scale(.95)}
+
+/* hero: black, photo bleeding off the right, call button hanging from a crane hook */
+.hero{position:relative;background:var(--blk);color:#fff;overflow:hidden}
+.hero-pic{position:absolute;top:0;right:0;bottom:0;width:52%}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;filter:saturate(.62) contrast(1.06)}
+.hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blk) 0,rgba(11,11,10,0) 34%)}
+.hero-in{position:relative;min-height:600px;display:flex;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero-copy{max-width:640px}
+.where{margin:0 0 14px;font:600 15px var(--b);letter-spacing:.06em;color:var(--yel)}
+.hero h1{font-size:clamp(60px,6.4vw,96px);color:#fff}
+.lede{font-size:19px;line-height:1.55;margin:20px 0 0;color:#c4c1b8;max-width:38ch}
+.hang{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-left:34px;margin-top:34px;transform-origin:52px -34px;animation:swing .9s cubic-bezier(.3,.6,.3,1) both}
+.hang::before{content:"";position:absolute;left:51px;top:-34px;height:36px;width:2px;background:var(--chrome)}
+.hk{width:36px;height:54px;color:var(--chrome);margin-left:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:var(--blk);text-decoration:none;font:700 20px var(--b);padding:18px 28px;border-radius:3px;margin-left:-16px;transition:background .15s,transform .1s;box-shadow:0 10px 0 -4px rgba(242,194,0,.18)}
+.btn:hover{background:#fff}
+@keyframes swing{0%{transform:translateY(-40px) rotate(4deg);opacity:0}35%{opacity:1}60%{transform:rotate(-1.6deg)}82%{transform:rotate(.6deg)}100%{transform:none}}
+.link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;text-decoration:none;color:#fff;border-bottom:2px solid var(--yel);padding-bottom:3px}
+.link svg{transition:transform .15s}
+.link:hover svg{transform:translateX(4px)}
+.link:active{opacity:.6}
+.link.dark{color:var(--ink)}
+
+/* the crane pick: tall section, sticky drawing driven by scroll */
+.lift{position:relative;height:260vh;background:var(--blk2);color:#fff}
+.lift-stick{position:sticky;top:78px;height:calc(100vh - 78px);display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+.lift-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;width:100%}
+.lift h2{font-size:clamp(46px,5vw,76px)}
+.steps{display:flex;gap:22px;margin:0;font:600 26px/1 var(--d);text-transform:uppercase;letter-spacing:.04em}
+.steps span{color:#55534d;transition:color .25s}
+.steps span.on{color:var(--yel)}
+.scene{display:block;width:min(100%,1180px);height:auto;max-height:calc(100vh - 230px);margin:0 auto}
+.sky{fill:var(--blk2)}
+.ground{fill:#26251f}
+.house path{fill:#2b2a25}.house .roof{stroke:#4a473e;stroke-width:8;stroke-linejoin:round}.win{fill:#d9b54a;opacity:.5}
+.trunk,.log{fill:#5a4430}
+.leaf{fill:var(--leaf)}.leaf.d{fill:var(--oak)}
+.moss{stroke:#9aa58a;stroke-width:3;stroke-linecap:round;opacity:.75}
+.stub{stroke:#5a4430;stroke-width:10;stroke-linecap:round}
+.sling{stroke:var(--chrome);stroke-width:2.5}
+.truck .chassis,.truck .cab,.truck .turret{fill:var(--yel)}
+.truck .glass{fill:#1c1c19}
+.truck .wheel{fill:#111;stroke:#3b3a35;stroke-width:6}
+.truck .out{fill:none;stroke:#8a8780;stroke-width:6}
+.boom1{stroke:var(--yel);stroke-width:22;stroke-linecap:round}
+.boom2{stroke:var(--yel-d);stroke-width:12;stroke-linecap:round}
+.cable{stroke:var(--chrome);stroke-width:2.5}
+.hook{color:var(--chrome)}
+.pin{fill:#111;stroke:var(--yel-d);stroke-width:4}
+
+/* work: bark paper, photo, two services, photo */
+.work{padding:104px 0}
+.work-in{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:40px;align-items:center}
+.work figure{overflow:hidden;border-radius:3px}
+.w1{aspect-ratio:4/5}.w2{aspect-ratio:3/4;margin-top:140px}
+.work img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.w-copy h2{font-size:clamp(44px,4.4vw,64px);color:var(--ink);border-top:4px solid var(--yel);padding-top:14px;display:inline-block}
+.w-copy .h-crane{margin-top:38px}
+.w-copy p{color:var(--mute);margin:12px 0 0;max-width:34ch}
+
+/* years: their badge big, the one real number */
+.years{background:var(--blk);color:#fff;padding:88px 0}
+.years-in{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.badge{width:220px;height:220px;border-radius:50%}
+.big{margin:0;font:600 40px/.9 var(--d);text-transform:uppercase;color:var(--chrome)}
+.big b{display:block;font-size:150px;line-height:.8;color:var(--yel);font-weight:700}
+.years blockquote{font-size:22px;line-height:1.5;margin:22px 0 8px;max-width:40ch;color:#e4e1d8}
+.src{margin:0;font-size:14px;color:#8d8a82}
+
+/* ask */
+.ask{padding:104px 0}
+.ask-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.ask h2{font-size:clamp(52px,5.2vw,80px)}
+.ask-copy p:not(.town){color:var(--mute);max-width:34ch}
+.big-phone{display:inline-flex;align-items:center;gap:10px;font:600 46px/1 var(--d);text-decoration:none;color:var(--ink);margin-top:6px}
+.big-phone svg{color:var(--yel-d);width:.7em;height:.7em}
+.town{margin:6px 0 0;font-weight:700}
+.f{display:grid;gap:14px;background:#fff;padding:32px;border-top:6px solid var(--yel);border-radius:3px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid #cfc7b6;border-radius:3px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(242,194,0,.45)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:600 26px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;background:var(--blk);color:var(--yel);border:0;border-radius:3px;padding:16px 16px 12px;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.f button:hover{background:var(--yel);color:var(--blk)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:700}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.booking-received h2{font-size:40px}
+
+footer{background:var(--blk);color:#a9a69e;padding:56px 0 96px;border-top:3px solid var(--yel)}
+.foot-in{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;align-items:center}
+.foot-lock{display:flex;align-items:center;gap:12px}
+.foot-lock img{width:72px;height:72px}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-weight:700}
+.foot-nap a{text-decoration:none;color:#fff}
+.credit{grid-column:1/-1;margin:0;font-size:13px;color:#77746c}
+.credit span{margin:0 6px;color:#3a3833}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hdr-call{margin-left:auto}
+  .hero-pic{position:relative;width:100%;height:300px;display:block}
+  .hero-pic::after{background:linear-gradient(0deg,var(--blk) 0,rgba(11,11,10,0) 45%)}
+  .hero-in{min-height:0;padding-top:0;margin-top:-40px}
+  .work-in{grid-template-columns:1fr 1fr}
+  .w-copy{grid-column:1/-1;grid-row:1}
+  .w2{margin-top:60px}
+  .years-in,.ask-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .hdr-in{height:70px;gap:10px}
+  .brand{gap:9px}
+  .brand img{width:50px;height:50px}
+  .b-t b{font-size:34px}
+  .b-t small{font-size:12px}
+  .hdr-call{background:transparent;color:var(--yel);box-shadow:inset 0 0 0 2px var(--yel);padding:9px 14px;font-size:15px}
+  .hero-pic{height:250px}
+  .hero h1{font-size:58px}
+  .lede{font-size:17px}
+  .hang{padding-left:28px}
+  .btn{width:calc(100% + 16px - 28px);justify-content:center;font-size:19px}
+  .lift{height:220vh}
+  .lift-stick{top:70px;height:calc(100vh - 70px)}
+  .lift-head{flex-direction:column;gap:10px}
+  .steps{font-size:22px}
+  .scene{width:118%;max-width:none;margin-left:-9%;max-height:none}
+  .work{padding:64px 0}
+  .work-in{gap:16px}
+  .w-copy{margin-bottom:12px}
+  .years{padding:56px 0}
+  .years-in{gap:28px}
+  .badge{width:160px;height:160px}
+  .big b{font-size:110px}
+  .years blockquote{font-size:19px}
+  .ask{padding:64px 0}
+  .big-phone{font-size:40px}
+  .f{padding:22px 16px}
+  .f .two{grid-template-columns:minmax(0,1fr)}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot-nap{justify-items:start}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:center;gap:10px;background:var(--yel);color:var(--blk);text-decoration:none;font:700 18px var(--b);padding:15px;border-radius:3px;transform:translateY(140%);transition:transform .3s}
+  .callbar.on{transform:none}
+}
+@media (max-width:420px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.lift{height:auto}.lift-stick{position:relative;top:0;height:auto;padding:64px 0}}

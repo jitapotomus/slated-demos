@@ -153,3 +153,4 @@ footer{position:relative;background:var(--ink);color:#c3cbc0;padding:40px 0 30px
 header div.wrap.top-in > a.logo:nth-of-type(1) > svg{height:119px!important;width:238px!important;max-width:none!important}
 @media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
 @media(max-width:600px){header div.wrap.top-in > a.logo:nth-of-type(1) > svg{height:96px!important;width:192px!important;max-width:none!important}}
+@media(max-width:600px){.top-in{height:100px!important}}

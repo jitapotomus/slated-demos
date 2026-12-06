@@ -1,0 +1,155 @@
+/* Hometown Mechanical (Stillwater, OK). From THEIR Facebook logo: hand-lettered gold H in an open brush ring on near
+   black. Ours: warm stone #f4efe6 for light bands, ink for type on light. Type: Libre Caslon Display + Manrope.
+   Motif: the open gold ring, thin gold lines. Moment: gold pipes draw through a house section on scroll (main.js). */
+:root{--blk:#161514;--blk2:#201e1b;--gold:#c9a24a;--gold-l:#e8c77a;--gold-d:#a87d33;--stone:#f4efe6;--stone2:#ebe3d4;
+  --ink:#1e1c19;--mute:#5f584d;--line:#d9cfbd;--wrap:1200px;--gut:clamp(20px,4.5vw,56px);
+  --s:'Libre Caslon Display',Georgia,serif;--b:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 18px/1.6 var(--b);color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--s);font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+.sample{margin:0;background:#0d0c0b;color:#b3aa9a;font-size:13px;text-align:center;padding:7px 16px}
+
+.hdr{position:sticky;top:0;z-index:20;background:var(--blk);color:#fff;border-bottom:1px solid #2e2b27;transition:box-shadow .3s}
+.hdr.solid{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:80px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:56px;height:56px}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:400 32px/.95 var(--s);letter-spacing:0}
+.b-t small{font:700 12px/1 var(--b);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);margin-top:5px}
+.hdr nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.hdr nav a{text-decoration:none;color:#d8d2c6}
+.hdr nav a:hover{color:var(--gold-l)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--blk);text-decoration:none;font:700 16px var(--b);padding:12px 20px;border-radius:2px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--gold-l)}
+.hdr-call .s{display:none}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active{transform:scale(.95)}
+
+/* hero: black, Caslon headline, the installer photo on the right with their open gold ring crossing its edge */
+.hero{position:relative;background:var(--blk);color:#fff;overflow:hidden}
+.hero-pic{position:absolute;top:0;right:0;bottom:0;width:46%}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:grayscale(.35) contrast(1.05)}
+.hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blk),rgba(22,21,20,0) 30%)}
+.hero-ring{position:absolute;width:520px;height:520px;right:7%;top:50%;transform:translateY(-50%) rotate(-8deg);opacity:.9;pointer-events:none}
+.hero-in{position:relative;min-height:640px;display:flex;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero-copy{max-width:600px}
+.yr{margin:0 0 18px;font:700 14px var(--b);letter-spacing:.08em;color:var(--gold-l)}
+.hero h1{font-size:clamp(50px,5.4vw,82px)}
+.lede{font-size:19px;line-height:1.6;margin:24px 0 34px;color:#c9c2b5;max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--blk);text-decoration:none;font:700 19px var(--b);padding:18px 28px;border-radius:2px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--gold-l)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.link svg{transition:transform .15s}
+.link:hover svg{transform:translateX(4px)}
+.link:active{opacity:.6}
+
+/* where the pipes go */
+.pipes{position:relative;height:250vh;background:var(--stone)}
+.pipes-stick{position:sticky;top:80px;height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.pipes-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;width:100%}
+.pipes h2{font-size:clamp(42px,4.6vw,66px)}
+.stages{display:flex;gap:26px;margin:0;padding:0;list-style:none;font:700 15px var(--b)}
+.stages li{color:#b2a892;padding-top:8px;border-top:2px solid var(--line);transition:color .25s,border-color .25s}
+.stages li.on{color:var(--ink);border-color:var(--gold)}
+.plan{display:block;width:min(calc(100% - 2 * var(--gut)),1100px);height:auto;max-height:calc(100vh - 230px);margin:0 auto}
+.earth{fill:#e2d8c6}
+.slab{fill:#cfc4b0}
+.house path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.fix rect,.fix path{fill:none;stroke:#8c836f;stroke-width:2.5;transition:stroke .4s}
+.plan.done .fix rect,.plan.done .fix path{stroke:var(--gold-d)}
+.pipe{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.pipe.drain{stroke:var(--gold-d);stroke-width:10;opacity:.75}
+.dots circle{fill:var(--gold);opacity:0;transition:opacity .3s}
+.plan.done .dots circle{opacity:1}
+.tag{font:700 14px var(--b);fill:var(--mute)}
+
+/* builders and homes */
+.who{background:var(--blk);color:#fff;padding:100px 0}
+.who-in{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.who figure{aspect-ratio:16/10;overflow:hidden;border-radius:2px;margin-bottom:28px}
+.who img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.who h2{font-size:clamp(38px,3.6vw,54px);padding-bottom:14px;border-bottom:1px solid var(--gold);display:inline-block}
+.who p{color:#c9c2b5;margin:16px 0 0;max-width:40ch}
+.c2{margin-top:96px}
+
+/* contact */
+.call{padding:104px 0}
+.call-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.call h2{font-size:clamp(46px,4.6vw,68px)}
+.call-copy p:not(.town){color:var(--mute);max-width:32ch}
+.big-phone{display:inline-flex;align-items:center;gap:12px;font:400 40px/1 var(--s);text-decoration:none;margin-top:6px}
+.big-phone svg{color:var(--gold-d);width:.7em;height:.7em}
+.town{margin:8px 0 0;font-weight:700}
+.f{display:grid;gap:14px;background:#fff;padding:32px;border-top:2px solid var(--gold);border-radius:2px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 2px 0 var(--gold)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:700 18px var(--b);background:var(--blk);color:var(--gold-l);border:0;border-radius:2px;padding:17px;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.f button:hover{background:var(--gold);color:var(--blk)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:700}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.booking-received h2{font-size:36px}
+
+footer{background:var(--blk);color:#a9a090;padding:56px 0 96px;border-top:1px solid #2e2b27}
+.foot-in{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;align-items:center}
+.foot-lock{display:flex;align-items:center;gap:12px;color:#fff}
+.foot-lock img{width:72px;height:72px}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-weight:700}
+.foot-nap a{text-decoration:none;color:#fff}
+.credit{grid-column:1/-1;margin:0;font-size:13px;color:#7b7366}
+.credit span{margin:0 6px;color:#3d3933}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hdr-call{margin-left:auto}
+  .hero-pic{position:relative;width:100%;height:280px}
+  .hero-pic::after{background:linear-gradient(0deg,var(--blk),rgba(22,21,20,0) 50%)}
+  .hero-ring{width:220px;height:220px;right:18px;top:10px;transform:rotate(-8deg)}
+  .hero-in{min-height:0;padding-top:0;margin-top:-30px}
+  .who-in,.call-in{grid-template-columns:minmax(0,1fr)}
+  .c2{margin-top:0}
+  .pipes-head{flex-direction:column;gap:12px}
+}
+@media (max-width:640px){
+  .hdr-in{height:72px;gap:10px}
+  .brand{gap:9px}
+  .brand img{width:48px;height:48px}
+  .b-t b{font-size:29px}
+  .b-t small{font-size:11px;letter-spacing:.2em}
+  .hdr-call{background:transparent;color:var(--gold-l);box-shadow:inset 0 0 0 1.5px var(--gold);padding:9px 14px;font-size:15px}
+  .hero-pic{height:230px}
+  .hero h1{font-size:42px}
+  .lede{font-size:17px;margin:16px 0 24px}
+  .acts .btn{width:100%;justify-content:center}
+  .pipes{height:220vh}
+  .pipes-stick{top:72px;height:calc(100vh - 72px)}
+  .stages{gap:14px;font-size:13px}
+  .plan{max-height:none;width:112%;margin-left:-6%}
+  .who{padding:60px 0}
+  .who-in{gap:44px}
+  .call{padding:64px 0}
+  .big-phone{font-size:34px}
+  .f{padding:22px 16px}
+  .f .two{grid-template-columns:minmax(0,1fr)}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot-nap{justify-items:start}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--blk);text-decoration:none;font:700 18px var(--b);padding:15px;border-radius:2px;transform:translateY(140%);transition:transform .3s}
+  .callbar.on{transform:none}
+}
+@media (max-width:420px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.pipes{height:auto}.pipes-stick{position:relative;top:0;height:auto;padding:64px 0}}
