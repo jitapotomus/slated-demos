@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DR Brush Management mark (sample logo)">
+  <defs><clipPath id="c"><rect x="2" y="2" width="60" height="60" rx="7"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#f3ecdf"/>
+    <circle cx="47" cy="22" r="7" fill="#d9a73f"/>
+    <path d="M0 42H64V64H0Z" fill="#9c3d22"/>
+    <path d="M30 64L44 42M40 64L54 42M50 64L64 42M60 64L70 48" stroke="#c4673f" stroke-width="3"/>
+    <path d="M6 42L12 22L18 42ZM13 42L20 14L27 42ZM22 42L27 26L32 42Z" fill="#1f2b20"/>
+    <path d="M33 42V36" stroke="#1f2b20" stroke-width="2.4"/>
+    <path d="M30.5 36H35.5" stroke="#1f2b20" stroke-width="2.4"/>
+  </g>
+  <rect x="2" y="2" width="60" height="60" rx="7" fill="none" stroke="#1f2b20" stroke-width="3"/>
+</svg>

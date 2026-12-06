@@ -1,0 +1,166 @@
+/* Hard Times Detailing (Stillwater, OK). From THEIR Facebook logo: black line-art sports car (sweeping roof, belt line,
+   spoked wheel) over "Hard Times Detailing" in a thin formal script, on white. Theirs: black #111, white.
+   Ours: paper #f6f3ee (warm white, so it reads like a shop sign, not a blank page), clean teal #0e6e6a (the 'good
+   times' after the hard times; the one action colour), red-dirt grime #8a4b2f (Stillwater roads; only on the dirty car).
+   Type: Great Vibes (their script), Archivo (plain sturdy caps + body). Motif: their car's sweeping lines (hero line
+   art draws itself in once). Moment: tap what your vehicle has been through and grime piles onto the car; "Give it a
+   good time" wipes it clean and puts the list in the request. Photos come into colour as they scroll in. */
+:root{--ink:#111;--paper:#f6f3ee;--teal:#0e6e6a;--teal-d:#0a5551;--dirt:#8a4b2f;--mute:#5f5a54;--line:#ddd6cc;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--sc:'Great Vibes',cursive;--a:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 18px/1.6 var(--a);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--a);font-weight:800;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+.sample{margin:0;background:var(--ink);color:#bdb7ae;font-size:13px;text-align:center;padding:7px 16px}
+
+.hdr{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.hdr.solid{box-shadow:0 8px 24px rgba(17,17,17,.06)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:46px}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:400 42px/.9 var(--sc);white-space:nowrap}
+.b-t small{font:700 12px/1 var(--a);letter-spacing:.42em;margin:2px 0 0 4px;color:var(--mute)}
+.hdr nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.hdr nav a{text-decoration:none}
+.hdr nav a:hover{color:var(--teal)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font:700 16px var(--a);padding:12px 20px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--teal)}
+.hdr-call .s{display:none}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active,.chips button:active,.good:active{transform:scale(.95)}
+
+/* hero: paper, plain heavy type, their car line art drawing itself across the right */
+.hero{padding:64px 0 72px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,5vw,72px)}
+.hero h1 span{display:block;font:400 1.1em/1.05 var(--sc);letter-spacing:0;color:var(--teal);margin-top:.1em}
+.lede{font-size:19px;line-height:1.55;margin:22px 0 32px;color:var(--mute);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;text-decoration:none;font:700 19px var(--a);padding:18px 28px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--teal-d)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:3px}
+.link svg{transition:transform .15s}
+.link:hover svg{transform:translateX(4px)}
+.link:active{opacity:.6}
+.car{width:100%;height:auto;color:var(--ink);overflow:visible}
+.car .sp{fill:currentColor}
+.hero .car{width:112%;max-width:none;margin-right:-12%}
+.car.draw .ln{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.8s cubic-bezier(.5,0,.2,1) forwards}
+.car.draw .ln:nth-child(2n){animation-delay:.15s}.car.draw .ln:nth-child(3n){animation-delay:.3s}
+.car.draw .sp{opacity:0;transform-origin:485px 268px;animation:spokes .7s ease-out .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spokes{from{opacity:0;transform:rotate(-90deg)}to{opacity:1;transform:none}}
+
+/* what's it been through: black band, white car collects grime */
+.been{background:var(--ink);color:#fff;padding:96px 0}
+.been-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.been h2{font-size:clamp(40px,4.4vw,62px)}
+.b-copy>p:first-of-type{color:#bdb7ae;margin:16px 0 26px;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:600 16px var(--a);color:#fff;background:transparent;border:1.5px solid #555;padding:10px 16px;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.chips button:hover{border-color:#fff}
+.chips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff;text-decoration:line-through;text-decoration-color:var(--dirt);text-decoration-thickness:2px}
+.count{margin:22px 0 18px;color:#bdb7ae;min-height:28px}
+.count b{font:800 26px/1 var(--a);color:#fff}
+.good{font:700 18px var(--a);background:var(--teal);color:#fff;border:0;padding:16px 26px;cursor:pointer;transition:background .15s,transform .1s}
+.good:hover{background:#12857f}
+.car.light{color:#f6f3ee}
+.grime circle,.grime ellipse{fill:var(--dirt);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.grime .on{opacity:.85;transform:none}
+.grime .on.dust{fill:#9b9187}
+.wipe{fill:rgba(14,110,106,.55);pointer-events:none}
+.car.light{overflow:hidden}
+.grime{pointer-events:none}
+.wipe.go{animation:wipe .9s cubic-bezier(.5,0,.3,1)}
+@keyframes wipe{from{transform:translateX(0)}to{transform:translateX(1000px)}}
+.grime-car{padding:20px 0}
+
+/* gallery: grey hard times, colour good times */
+.gallery{padding:96px 0 0}
+.gal-in{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:18px;align-items:end}
+.gallery figure{position:relative;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter 1.2s ease}
+.gallery figure.in img{filter:none}
+.g1{aspect-ratio:3/4}.g2{aspect-ratio:4/5}.g3{aspect-ratio:3/4;margin-bottom:60px}
+.gallery figcaption{position:absolute;left:14px;bottom:10px;font:400 34px/1 var(--sc);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+
+/* booking */
+.book{padding:104px 0}
+.book-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.script{font:400 46px/1 var(--sc);color:var(--teal);margin:0 0 4px}
+.book h2{font-size:clamp(40px,4.2vw,60px)}
+.book-copy p:not(.script){color:var(--mute);max-width:34ch}
+.big-phone{display:inline-flex;align-items:center;gap:10px;font:800 30px var(--a);text-decoration:none;color:var(--ink);margin-top:4px}
+.town{margin:6px 0 0;font-weight:700}
+.f{display:grid;gap:14px;background:#fff;padding:32px;border:1px solid var(--line)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid #cfc8bd;border-radius:0;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:700 18px var(--a);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;padding:17px;cursor:pointer;transition:background .15s,transform .1s}
+.f button:hover{background:var(--teal)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:700}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.booking-received h2{font-size:32px}
+.booking-received a{font-weight:700;color:var(--teal)}
+
+footer{background:var(--ink);color:#aaa49b;padding:56px 0 90px}
+.foot-in{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;align-items:center}
+.foot-logos{display:flex;align-items:center;gap:32px}
+.foot-lock{display:flex;align-items:center;gap:12px;color:#fff}
+.foot-lock img{width:52px;height:52px;filter:invert(1)}
+.foot-lock small{color:#aaa49b}
+.orig{display:grid;gap:6px;font-size:12px}
+.orig img{width:84px;background:#fff}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-weight:700}
+.foot-nap a{text-decoration:none;color:#fff}
+.credit{grid-column:1/-1;margin:0;font-size:13px;color:#7a746c}
+.credit span{margin:0 6px;color:#3a3733}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hdr-call{margin-left:auto}
+  .hero-in,.been-in,.book-in{grid-template-columns:minmax(0,1fr)}
+  .hero .car{width:100%;margin:0}
+  .gal-in{grid-template-columns:1fr 1fr}
+  .g2{grid-column:1/-1;grid-row:1;aspect-ratio:16/10}
+  .g3{margin-bottom:0}
+}
+@media (max-width:640px){
+  .hdr-in{height:74px;gap:10px}
+  .brand{gap:8px}
+  .brand img{width:36px;height:36px}
+  .b-t b{font-size:38px}
+  .b-t small{font-size:11px;letter-spacing:.34em}
+  .hdr-call{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);padding:9px 13px;font-size:15px}
+  .hero{padding:30px 0 48px}
+  .hero-in{gap:24px}
+  .hero h1{font-size:40px}
+  .lede{font-size:17px;margin:14px 0 22px}
+  .acts .btn{width:100%;justify-content:center}
+  .been{padding:56px 0}
+  .gallery{padding-top:56px}
+  .book{padding:64px 0}
+  .script{font-size:38px}
+  .f{padding:22px 16px}
+  .f .two{grid-template-columns:minmax(0,1fr)}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot-nap{justify-items:start}
+  .foot-logos{flex-wrap:wrap}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#fff;text-decoration:none;font:700 18px var(--a);padding:15px;transform:translateY(140%);transition:transform .3s}
+  .callbar.on{transform:none}
+}
+@media (max-width:400px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.car.draw .ln{stroke-dashoffset:0}.car.draw .sp{opacity:1}.gallery img{filter:none}}

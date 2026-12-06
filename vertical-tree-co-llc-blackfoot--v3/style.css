@@ -137,7 +137,12 @@ footer .brand img{height:60px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* readable header logo (founder 2026-12-06: logo + its small text too small) */
-header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:84px!important;width:auto!important;max-width:none!important}
-@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
-@media(max-width:600px){header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:63px!important;width:auto!important;max-width:none!important}}
+/* readable header logo (founder 2026-12-06): tree mark + VERTICAL as real text 36px / 26px phone + TREE CO. 14px / 12px; full logo stays in the footer */
+.hb{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--basalt,#1c2226)}
+header .hb img{height:60px;width:auto}
+.hb-t{display:flex;flex-direction:column;line-height:1}
+.hb-t b{font:700 36px/1 var(--tall);letter-spacing:.06em;white-space:nowrap}
+.hb-t small{font:700 14px/1 var(--sans);letter-spacing:.3em;color:#5b6660;margin-top:4px;white-space:nowrap}
+.tc-s{display:none}
+@media(max-width:640px){header .hb img{height:46px}.hb-t b{font-size:26px}.hb-t small{font-size:12px;letter-spacing:.24em}header a[href^="tel:"]{white-space:nowrap}}
+@media(max-width:359px){.tc-n{display:none}.tc-s{display:inline}}

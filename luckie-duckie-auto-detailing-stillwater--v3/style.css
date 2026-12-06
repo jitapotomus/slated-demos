@@ -1,0 +1,182 @@
+/* Luckie Duckie Auto Detailing (Stillwater, OK). From THEIR Facebook logo: a yellow duck in sunglasses waving from a
+   smiling red convertible, "Luckie Duckie" in hand script, "AUTO DETAILING" in chunky black caps. Theirs: red #d62d20,
+   duck yellow #f2b01e, black, white. Ours: bath-water sky #e8f4fb (bubbles / suds ground) and pond blue #1d6fb0 (the
+   wash band; a rubber duck's water). Type: Kalam bold (hand script like theirs, readable), Rubik heavy caps + body.
+   Motif: soap bubbles + the road line under the car. Moment: scroll drives their duck car through a car wash: muddy
+   going in, clean and sparkling coming out. Every button blows a few bubbles when pressed. */
+:root{--red:#d62d20;--red-d:#b0221a;--yel:#f2b01e;--ink:#141414;--sky:#e8f4fb;--pond:#1d6fb0;--pond-d:#155a92;--mute:#4d5a63;--line:#cfdde6;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--k:'Kalam',cursive;--r:'Rubik',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 18px/1.6 var(--r);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--r);font-weight:800;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+.sample{margin:0;background:var(--ink);color:#c9c9c9;font-size:13px;text-align:center;padding:7px 16px}
+
+.hdr{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line);transition:box-shadow .3s}
+.hdr.solid{box-shadow:0 6px 22px rgba(20,20,20,.08)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:84px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:58px;width:auto}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:700 30px/1 var(--k);color:var(--red);white-space:nowrap;margin-bottom:2px}
+.b-t small{font:800 13px/1 var(--r);letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.hdr nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:16px}
+.hdr nav a{text-decoration:none}
+.hdr nav a:hover{color:var(--red)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font:700 16px var(--r);padding:12px 22px;border-radius:999px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--red-d)}
+.hdr-call .s{display:none}
+.pop,.hdr-call{position:relative}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active{transform:scale(.94)}
+.bub{position:fixed;z-index:60;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(255,255,255,.35) 19% 55%,rgba(29,111,176,.25) 56%);border:1.5px solid rgba(29,111,176,.45);animation:bub .8s ease-out forwards}
+@keyframes bub{to{transform:translate(var(--dx),-70px) scale(1.2);opacity:0}}
+
+/* hero: bath-water sky, the duck car in the sun */
+.hero{background:var(--sky);padding:64px 0 0;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero-copy{padding-bottom:84px}
+.hero h1{font-size:clamp(46px,5.4vw,78px)}
+.hero h1 span{display:inline-block;font:700 1.08em/1 var(--k);color:var(--red);letter-spacing:0;transform:rotate(-3deg)}
+.lede{font-size:20px;line-height:1.5;margin:24px 0 10px;color:var(--mute);max-width:36ch}
+blockquote{margin:0 0 32px;font:700 24px/1.35 var(--k);color:var(--ink);max-width:28ch;border-left:5px solid var(--yel);padding-left:18px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font:700 19px var(--r);padding:18px 30px;border-radius:999px;box-shadow:0 5px 0 var(--red-d);transition:background .15s,transform .1s,box-shadow .1s}
+.btn:hover{background:var(--red-d)}
+.btn:active{box-shadow:0 1px 0 var(--red-d);transform:translateY(4px) scale(.97)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-bottom:3px solid var(--yel);padding-bottom:2px}
+.link svg{transition:transform .15s}
+.link:hover svg{transform:translateX(4px)}
+.link:active{opacity:.6}
+.hero-art{position:relative;height:500px}
+.sun{position:absolute;right:4%;top:20px;width:min(380px,80%);aspect-ratio:1;border-radius:50%;background:var(--yel)}
+.hero-art img{position:absolute;left:4%;bottom:42px;width:min(430px,92%);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
+.road{position:absolute;left:-100vw;right:-40%;bottom:0;height:44px;background:var(--ink);border-top:6px solid #fff}
+.road::after{content:"";position:absolute;left:0;right:0;top:16px;height:5px;background:repeating-linear-gradient(90deg,var(--yel) 0 40px,transparent 40px 80px)}
+.b{position:absolute;border-radius:50%;border:2px solid rgba(29,111,176,.35);background:radial-gradient(circle at 30% 28%,#fff 0 16%,rgba(255,255,255,.4) 17% 60%,transparent 61%)}
+.b1{width:70px;height:70px;left:8%;top:40px}.b2{width:34px;height:34px;left:30%;top:10px}.b3{width:48px;height:48px;right:2%;top:300px}.b4{width:22px;height:22px;left:2%;top:160px}
+
+/* wash: pond-blue lane, scroll drives the car through the suds */
+.wash{background:var(--pond);color:#fff;padding:88px 0 0;overflow:hidden}
+.wash-head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.wash h2{font-size:clamp(40px,4.6vw,66px)}
+.wash-head p{margin:0;font:700 24px var(--k);color:#cfe6f7}
+.lane{position:relative;height:330px;margin-top:30px}
+.ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:#0f3f66;border-top:6px solid #e8f4fb}
+.arch{position:absolute;left:50%;bottom:56px;width:300px;height:250px;margin-left:-150px;border:18px solid var(--yel);border-bottom:0;border-radius:150px 150px 0 0;z-index:2}
+.arch-sign{position:absolute;left:50%;top:-38px;transform:translateX(-50%);font:800 18px var(--r);letter-spacing:.2em;background:var(--red);color:#fff;padding:6px 14px 6px 17px;border-radius:6px}
+.brush{position:absolute;bottom:0;width:30px;height:170px;background:repeating-linear-gradient(0deg,#ff6f61 0 8px,#ffd3cf 8px 14px);border-radius:15px;opacity:.9;animation:spin .5s linear infinite}
+.brush.l{left:4px}.brush.r{right:4px}
+@keyframes spin{to{background-position:0 14px}}
+.spray{position:absolute;inset:8px 40px 0;background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/22px 22px;opacity:.55;animation:drip 1s linear infinite}
+@keyframes drip{to{background-position:0 22px}}
+.car{position:absolute;bottom:50px;left:0;width:300px;z-index:1;will-change:transform}
+.car img{width:100%}
+.mud{position:absolute;inset:0;width:100%;height:100%;fill:#6b4a2b;opacity:.92;transition:opacity .5s}
+.car.clean .mud{opacity:0}
+.spark{position:absolute;width:26px;height:26px;opacity:0;background:conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.s1{left:56%;top:42%}.s2{left:84%;top:58%}.s3{left:22%;top:62%}
+.car.clean .spark{animation:twinkle 1.6s ease-in-out infinite}
+.car.clean .s2{animation-delay:.4s}.car.clean .s3{animation-delay:.8s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1) rotate(30deg)}}
+
+/* photos + line */
+.pics{padding:96px 0}
+.pics-in{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:24px;align-items:center}
+.pics figure{overflow:hidden;border-radius:28px}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pk1{aspect-ratio:4/5}
+.pk2{aspect-ratio:1;margin-top:120px}
+.big{font:800 clamp(36px,3.6vw,52px)/1.02 var(--r);letter-spacing:-.02em;margin:0 0 16px}
+.big span{font:700 1.1em var(--k);color:var(--red);letter-spacing:0}
+.pk3>p:not(.big){color:var(--mute);margin:0 0 22px}
+
+/* booking: yellow like the duck */
+.book{background:var(--yel);padding:96px 0}
+.book-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.logo-orig{width:150px;border-radius:22px;margin-bottom:22px;box-shadow:0 6px 0 rgba(20,20,20,.12)}
+.book h2{font-size:clamp(42px,4.4vw,62px)}
+.book-copy p{max-width:34ch}
+.big-phone{display:inline-flex;align-items:center;gap:10px;font:800 32px var(--r);text-decoration:none;color:var(--ink);margin-top:4px}
+.town{margin:6px 0 0;font-weight:700}
+.f{display:grid;gap:14px;background:#fff;padding:32px;border-radius:28px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--pond)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:800 19px var(--r);background:var(--red);color:#fff;border:0;padding:17px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 var(--red-d);transition:background .15s,transform .1s,box-shadow .1s}
+.f button:hover{background:var(--red-d)}
+.f button:active{box-shadow:0 1px 0 var(--red-d);transform:translateY(4px)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:700}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.booking-received h2{font-size:32px}
+.booking-received a{font-weight:700;color:var(--red)}
+
+footer{background:var(--ink);color:#b5b5b5;padding:56px 0 90px}
+.foot-in{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand img{height:70px;width:auto}
+.foot-brand small{color:#fff}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-weight:700}
+.foot-nap a{text-decoration:none;color:#fff}
+.credit{grid-column:1/-1;margin:0;font-size:13px;color:#7d7d7d}
+.credit span{margin:0 6px;color:#3d3d3d}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hdr-call{margin-left:auto}
+  .hero-in,.book-in{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{padding-bottom:0}
+  .hero-art{height:360px}
+  .pics-in{grid-template-columns:1fr 1fr}
+  .pk3{grid-column:1/-1;grid-row:1}
+  .pk2{margin-top:60px}
+}
+@media (max-width:640px){
+  .hdr-in{height:72px;gap:10px}
+  .brand{gap:7px}
+  .brand img{height:42px}
+  .b-t b{font-size:23px}
+  .b-t small{font-size:11px;letter-spacing:.04em}
+  .hdr-call{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);padding:9px 13px;font-size:15px}
+  .hero{padding-top:30px}
+  .hero-in{gap:18px}
+  .hero h1{font-size:44px}
+  .lede{font-size:17px;margin:14px 0 8px}
+  blockquote{font-size:21px;margin-bottom:24px}
+  .acts .btn{width:100%;justify-content:center}
+  .hero-art{height:270px}
+  .sun{width:220px;right:0;top:0}
+  .hero-art img{width:300px;bottom:34px}
+  .road{height:34px}
+  .wash{padding-top:56px}
+  .wash-head{display:block}
+  .lane{height:250px}
+  .arch{width:200px;height:180px;margin-left:-100px;border-width:12px}
+  .brush{height:120px;width:22px}
+  .car{width:210px}
+  .pics{padding:56px 0}
+  .pics figure{border-radius:18px}
+  .book{padding:64px 0}
+  .f{padding:22px 16px;border-radius:20px}
+  .f .two{grid-template-columns:minmax(0,1fr)}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot-nap{justify-items:start}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font:700 18px var(--r);padding:15px;border-radius:999px;transform:translateY(140%);transition:transform .3s}
+  .callbar.on{transform:none}
+}
+@media (max-width:430px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

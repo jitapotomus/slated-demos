@@ -131,7 +131,10 @@ footer .brand img{height:58px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* readable header logo (founder 2026-12-06: logo + its small text too small) */
-header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:76px!important;width:auto!important;max-width:none!important}
-@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
-@media(max-width:600px){header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:63px!important;width:auto!important;max-width:none!important}}
+/* readable header logo (founder 2026-12-06): wordmark image cropped to the name (TYHEE ~38px letters desk / 25px phone) + sub-line as real text 13px / 11px; full logo stays in the footer */
+.hb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-decoration:none}
+header .hb img{height:46px;width:auto}
+.hb small{font:600 13px/1 var(--sans);letter-spacing:.16em;color:var(--mute);white-space:nowrap}
+.tc-s{display:none}
+@media(max-width:640px){header .hb img{height:30px}.hb small{font-size:11px;letter-spacing:.1em}header a[href^="tel:"]{white-space:nowrap}}
+@media(max-width:359px){.tc-n{display:none}.tc-s{display:inline}}
