@@ -1,0 +1,137 @@
+/* All About Stumps. No logo (the Facebook picture is a photo of the grinder), so the logo we made comes from the
+   NAME + the work: a stump end with its rings and the grinder's toothed wheel biting in.
+   Grinder yellow #f2b705 = THEIRS in spirit (the colour of the machine in their own Facebook photo; equipment, not a brand),
+   soil #2e2117, bark #5b3b22, sawdust #efe2c4, heartwood #e8c98f: OURS. Yellow always carries dark soil text.
+   Signature: scroll the "From stump to yard" band and the stump grinds down under the grass line while chips pile up. */
+:root{--yel:#f2b705;--yel-d:#d9a300;--soil:#2e2117;--soil2:#3b2a1d;--bark:#5b3b22;--saw:#efe2c4;--heart:#e8c98f;--grass:#557a2c;--ink:#2e2117;--mute:#6a5a48;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--fat:'Bowlby One',Impact,sans-serif;--sans:'Rethink Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 18px/1.6 var(--sans);color:var(--ink);background:var(--saw);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--fat);font-weight:400;line-height:.98;letter-spacing:0;margin:0;text-wrap:balance;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--soil);outline-offset:3px}
+.sample{margin:0;background:var(--soil);color:#e6d9bd;font-size:13px;text-align:center;padding:7px 16px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--yel);transition:box-shadow .3s}
+.top.solid{box-shadow:0 8px 24px rgba(46,33,23,.18)}
+.top-in{display:flex;align-items:center;gap:32px;height:84px}
+.brand img{height:58px;width:auto}
+.top nav{display:flex;gap:28px;margin-left:auto;font-weight:800;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top-call{display:inline-flex;align-items:center;gap:8px;background:var(--soil);color:var(--yel);text-decoration:none;font-weight:800;padding:12px 20px;border-radius:8px}
+.top-call:hover{background:var(--bark)}
+
+/* hero: grinder-yellow field, the stump photo cropped round like a stump end, with growth rings around it */
+.hero{background:var(--yel);padding:clamp(32px,4vw,56px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(50px,5.3vw,80px)}
+.lede{font-size:20px;line-height:1.5;margin:24px 0 30px;max-width:30ch;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--soil);color:var(--yel);text-decoration:none;font-weight:800;font-size:18px;padding:17px 26px;border-radius:8px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--bark);transform:translateY(-1px)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--soil);text-decoration:none;border-bottom:3px solid var(--soil);padding-bottom:2px}
+.link:hover{color:var(--bark)}
+.link.light{color:var(--yel);border-color:var(--yel)}.link.light:hover{color:#fff}
+.score{display:inline-flex;align-items:center;gap:10px;margin-top:34px;text-decoration:none;font-size:15px;font-weight:600}
+.score b{font:400 30px/1 var(--fat)}
+.stars{display:inline-flex;gap:2px}
+.hero-photo{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:end;border-radius:50%;
+  box-shadow:0 0 0 14px var(--bark),0 0 0 28px var(--yel),0 0 0 32px #c99400,0 0 0 52px var(--yel),0 0 0 55px #c99400}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:28% 45%;border-radius:50%}
+
+/* the grind band */
+.grind{background:var(--soil);color:var(--saw);padding:clamp(64px,8vw,110px) 0}
+.g-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.grind h2{font-size:clamp(40px,4.6vw,64px);color:var(--yel)}
+.stages{list-style:none;margin:28px 0 32px;padding:0;display:grid;gap:4px;counter-reset:s}
+.stages li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:14px 0;border-top:1px solid #4a3828;opacity:.45;transition:opacity .4s;counter-increment:s}
+.stages li::before{content:counter(s);grid-row:span 2;font:400 30px/1 var(--fat);color:var(--yel)}
+.stages li.on{opacity:1}
+.stages b{font-size:19px}
+.stages span{color:#cdbf9f;font-size:16px}
+.g-art svg{width:100%;height:auto;display:block}
+.trunk{fill:var(--bark)}
+.root{fill:#4a2f1b}
+.bark-line{stroke:#47301c;stroke-width:4;fill:none}
+.top-face{fill:var(--heart)}
+.ring{fill:none;stroke:#b8884c;stroke-width:3}
+.wheel .w,.wheel .teeth rect{fill:var(--yel)}
+.wheel .hub{fill:var(--soil)}
+.soil{fill:#4a3626}
+.grass{fill:var(--grass)}
+.chips{fill:#d9b878}
+
+/* reviews */
+.reviews{padding:clamp(64px,8vw,104px) 0;background:var(--saw)}
+.rv-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.big{margin:0;font:400 clamp(150px,20vw,280px)/.8 var(--fat);color:var(--yel);-webkit-text-stroke:0;text-shadow:6px 6px 0 var(--soil)}
+.reviews h2{font-size:clamp(36px,4vw,56px)}
+.rv-copy p{color:var(--mute);margin:14px 0 22px}
+
+/* request */
+.request{padding:clamp(72px,9vw,112px) 0;background:#f6edd8}
+.req-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,80px);align-items:start}
+.request h2{font-size:clamp(46px,5.4vw,76px)}
+.req-copy p{color:var(--mute);margin:18px 0 22px;max-width:32ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:400 32px/1 var(--fat);color:var(--soil);text-decoration:none}
+.req-copy .addr{margin:12px 0 0;font-size:15px}
+.req-copy img{margin-top:32px;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.f{display:grid;gap:16px;background:#fff;padding:32px;border-radius:12px;border-top:10px solid var(--yel)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:800}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1.5px solid #dccdab;border-radius:8px;background:#fbf6ea;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--soil);outline:none;box-shadow:0 0 0 3px rgba(242,183,5,.45);background:#fff}
+.f button[type=submit]{font:inherit;font-weight:800;font-size:18px;background:var(--yel);color:var(--soil);border:0;padding:17px;border-radius:8px;cursor:pointer}
+.f button[type=submit]:hover{background:var(--yel-d)}
+.f .photo-pick input{padding:8px}
+.f .photo-pick[data-note]::after{content:attr(data-note);font-weight:400}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:800;color:var(--bark)}
+.booking-received h2{font-size:40px}
+.booking-received a{color:var(--soil);font-weight:800}
+
+footer{background:var(--soil);color:#c9b996;padding:52px 0 28px;font-size:15px}
+.foot-in{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+footer .brand img{height:62px}
+.foot-nap{display:grid;gap:6px;justify-items:end;text-align:right}
+.foot-nap a{font:400 28px/1.1 var(--fat);color:#fff;text-decoration:none}
+.foot-nap a.fb{font:800 15px var(--sans);color:var(--yel)}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #4a3828;font-size:13px}
+.credit span{opacity:.5;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero-in,.g-in,.req-in{grid-template-columns:minmax(0,1fr)}
+  .hero-photo{justify-self:center;width:min(80%,380px);order:-1;margin:40px 0 20px}
+  .rv-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .top-in{height:68px;justify-content:space-between}
+  .brand img{height:42px}
+  .top-call{padding:7px 11px;font-size:14px;background:transparent;color:var(--soil);border:2px solid var(--soil)}
+  .hero{padding-top:8px}
+  .hero-photo{width:56%;margin:36px 0 26px;box-shadow:0 0 0 8px var(--bark),0 0 0 16px var(--yel),0 0 0 19px #c99400,0 0 0 30px var(--yel),0 0 0 32px #c99400}
+  .hero h1{font-size:clamp(40px,11.5vw,52px)}
+  .lede{font-size:17px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center}
+  .score{margin-top:22px}
+  .big{font-size:140px}
+  .f{padding:22px 18px}.f .two{grid-template-columns:1fr}
+  .req-copy img{display:none}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start;text-align:left}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--soil);color:var(--yel);font-weight:800;text-decoration:none;padding:15px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(150%);transition:transform .3s}
+  .callbar.on{transform:none}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

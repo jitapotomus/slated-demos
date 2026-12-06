@@ -1,0 +1,132 @@
+/* Tyhee Trees. The eagle picture belongs to a different Facebook page, so it is NOT used; the logo we made comes from
+   the NAME: TYHEE in a sturdy serif with the Y drawn as a forked trunk (one limb pruned flat).
+   Juniper #1f332a (letters, dark bands), rust #b4532a (the Y; the one action colour, white text 5.0:1), straw #e8d9a8,
+   bone #f3efe6. All OURS (high-desert juniper, sage-brush straw, rusty bark).
+   Signature: a tall tree drawing stays put while you scroll the work; the part of the tree each job touches lights up. */
+:root{--jun:#1f332a;--jun2:#2a4337;--rust:#b4532a;--rust-d:#97431f;--straw:#e8d9a8;--bone:#f3efe6;--ink:#1f332a;--mute:#5f6e64;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--serif:'Spectral',Georgia,serif;--sans:'Lexend',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 17px/1.65 var(--sans);color:var(--ink);background:var(--bone);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.sample{margin:0;background:var(--jun);color:#cdd5cc;font-size:13px;text-align:center;padding:7px 16px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--bone);transition:box-shadow .3s}
+.top.solid{box-shadow:0 1px 0 #ddd6c6,0 8px 24px rgba(31,51,42,.08)}
+.top-in{display:flex;align-items:center;gap:32px;height:84px}
+.brand img{height:56px;width:auto}
+.top nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--rust)}
+.top-call{display:inline-flex;align-items:center;gap:8px;background:var(--jun);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px}
+.top-call:hover{background:var(--jun2)}
+
+/* hero: full-bleed climber photo, dark from the left, big serif line at the bottom */
+.hero{position:relative;min-height:min(calc(100vh - 118px),740px);display:flex;align-items:flex-end;color:#fff;background:var(--jun);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,34,28,.92) 0%,rgba(20,34,28,.7) 42%,rgba(20,34,28,0) 75%)}
+.hero-in{position:relative;z-index:1;width:100%;padding-top:100px;padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(56px,6.8vw,104px);max-width:9em}
+.lede{font-size:19px;line-height:1.55;margin:22px 0 30px;max-width:38ch;color:#dfe5dc}
+.acts{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rust);color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:17px 26px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--rust-d);transform:translateY(-1px)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--rust);padding-bottom:2px}
+.link:hover{color:var(--rust)}
+.hero .link{border-color:var(--straw)}.hero .link:hover{color:var(--straw)}
+.seal{position:absolute;right:var(--gut);top:40px;display:grid;justify-items:center;gap:4px;width:150px;height:150px;border-radius:50%;background:var(--straw);color:var(--jun);text-decoration:none;align-content:center;font-size:13px;font-weight:600;text-align:center}
+.seal b{font:800 44px/1 var(--serif)}
+.seal .stars{display:inline-flex;gap:1px;color:var(--rust);font-size:13px}
+
+/* the work: sticky tree on the left, jobs scroll on the right */
+.work{padding:clamp(72px,9vw,120px) 0}
+.wk-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.wk-art{position:relative}
+.wk-art svg{position:sticky;top:110px;width:100%;height:auto;max-height:calc(100vh - 140px);display:block}
+.z{fill:#bcc4b1;transition:fill .5s}
+.limb{fill:#aab39f}
+.ground{stroke:var(--jun);stroke-width:3}
+.tags text{font:600 13px var(--sans);fill:var(--mute);text-anchor:middle;opacity:0;transition:opacity .4s}
+.z-crown .crown,.z-storm .storm,.z-trunk .trunk,.z-stump .stump{fill:var(--rust)}
+.z-crown .tags text:nth-child(1),.z-storm .tags text:nth-child(2),.z-trunk .tags text:nth-child(3),.z-stump .tags text:nth-child(4){opacity:1}
+.work h2{font-size:clamp(42px,5vw,70px);margin-bottom:40px}
+.wk-list article{padding:0 0 clamp(56px,7vw,96px);opacity:.45;transition:opacity .4s}
+.wk-list article.on{opacity:1}
+.wk-list img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:22px}
+.wk-list h3{font-size:clamp(30px,3vw,40px)}
+.wk-list p{color:var(--mute);margin:8px 0 0;font-size:18px}
+
+/* reviews */
+.reviews{background:var(--jun);color:#e7ebe3;padding:clamp(56px,7vw,96px) 0}
+.rv-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.rv-big{margin:0;font:800 clamp(120px,15vw,210px)/.85 var(--serif);color:var(--straw)}
+.rv-stars{margin:0 0 12px;display:flex;gap:4px;color:var(--rust);font-size:24px}
+.rv-stars svg{color:#e58a5c}
+.reviews h2{font-size:clamp(30px,3.4vw,46px);color:#fff;margin-bottom:22px;max-width:18em}
+.reviews .link{border-color:var(--straw)}.reviews .link:hover{color:var(--straw)}
+
+/* request */
+.request{padding:clamp(72px,9vw,112px) 0}
+.req-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,80px);align-items:start}
+.request h2{font-size:clamp(42px,5vw,68px)}
+.req-copy p{color:var(--mute);margin:18px 0 22px;max-width:32ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:800 36px/1 var(--serif);color:var(--jun);text-decoration:none}
+.req-copy .addr{margin:12px 0 0;font-size:15px}
+.f{display:grid;gap:16px;background:#fff;padding:32px;border-left:8px solid var(--rust)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1.5px solid #d9d2c1;border-radius:0;background:var(--bone);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--jun);outline:none;box-shadow:0 0 0 3px rgba(180,83,42,.25);background:#fff}
+.f button[type=submit]{font:inherit;font-weight:600;font-size:18px;background:var(--rust);color:#fff;border:0;padding:17px;cursor:pointer}
+.f button[type=submit]:hover{background:var(--rust-d)}
+.f .photo-pick input{padding:8px}
+.f .photo-pick[data-note]::after{content:attr(data-note);font-weight:400}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600;color:var(--rust)}
+.booking-received h2{font-size:40px}
+.booking-received a{color:var(--jun);font-weight:700}
+
+footer{background:var(--jun);color:#b9c3b8;padding:52px 0 28px;font-size:15px}
+.foot-in{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+footer .brand img{height:58px}
+.foot-nap{display:grid;gap:6px;justify-items:end;text-align:right}
+.foot-nap a{font:800 30px/1 var(--serif);color:#fff;text-decoration:none}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #34503f;font-size:13px}
+.credit span{opacity:.5;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .wk-in,.req-in{grid-template-columns:minmax(0,1fr)}
+  .wk-art{display:none}
+  .wk-list article{opacity:1}
+}
+@media (max-width:640px){
+  .top-in{height:68px;justify-content:space-between}
+  .brand img{height:42px}
+  .top-call{background:transparent;color:var(--jun);border:2px solid var(--jun);padding:7px 11px;font-size:14px}
+  .hero{min-height:calc(100svh - 150px)}
+  .hero::after{background:linear-gradient(0deg,rgba(20,34,28,.95) 0%,rgba(20,34,28,.8) 55%,rgba(20,34,28,.1) 100%)}
+  .hero h1{font-size:clamp(42px,12vw,54px)}
+  .lede{font-size:17px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center}
+  .hero-img{object-position:42% 0}
+  .seal{position:static;display:inline-flex;width:auto;height:auto;border-radius:999px;padding:8px 16px;margin-top:22px;gap:8px;background:transparent;color:#fff;border:1.5px solid rgba(232,217,168,.6)}.seal b{font-size:22px}.seal .stars{color:var(--straw)}
+  .rv-in{grid-template-columns:minmax(0,1fr)}
+  .f{padding:22px 18px}.f .two{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start;text-align:left}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--rust);color:#fff;font-weight:600;text-decoration:none;padding:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(150%);transition:transform .3s}
+  .callbar.on{transform:none}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

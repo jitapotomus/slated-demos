@@ -1,0 +1,145 @@
+/* SK Landscaping & Lawn Care. No logo (Facebook shows a blank avatar), so the logo we made comes from the NAME + their
+   services: a heavy SK sitting on a bed edge (lawn green over a crisp curved cut, mulch below). Forest #14261c, lawn
+   #6aab36 / light #8cc94e (the one action colour, forest text), mulch #7a4a2a, cream #f4f1e6. All OURS.
+   Signature: a yard seen from above; tap a service and it shows on the yard (stripes, edges, feed, weeds gone, sprinklers). */
+:root{--forest:#14261c;--forest2:#1d3427;--lawn:#6aab36;--lawn2:#8cc94e;--lawn-d:#78b53c;--mulch:#7a4a2a;--cream:#f4f1e6;--ink:#14261c;--mute:#55625a;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--g:'Schibsted Grotesk',system-ui,sans-serif;--serif:'Literata',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 18px/1.65 var(--serif);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure,blockquote{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--g);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--lawn);outline-offset:3px}
+.sample{margin:0;background:var(--forest);color:#cfdccf;font:400 13px/1.5 var(--g);text-align:center;padding:7px 16px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--cream);transition:box-shadow .3s}
+.top.solid{box-shadow:0 1px 0 #ddd8c6,0 8px 24px rgba(20,38,28,.08)}
+.top-in{display:flex;align-items:center;gap:32px;height:84px;font-family:var(--g)}
+.brand img{height:52px;width:auto}
+.top nav{display:flex;gap:28px;margin-left:auto;font-weight:700;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--mulch)}
+.top-call{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px}
+.top-call:hover{background:var(--forest2)}
+
+/* hero: copy on cream, photo bleeding off the right with a curved "bed edge" on its left side */
+.hero{overflow:hidden}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 118px),680px);
+  padding-left:max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)))}
+.hero-copy{align-self:center;padding:56px 48px 64px 0}
+.hero h1{font-size:clamp(54px,6vw,92px)}
+.lede{font-size:20px;line-height:1.55;margin:24px 0 30px;max-width:34ch;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-family:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lawn2);color:var(--forest);text-decoration:none;font-weight:800;font-size:18px;padding:17px 26px;border-radius:10px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--lawn-d);transform:translateY(-1px)}
+.link{display:inline-flex;align-items:center;gap:8px;font:700 17px var(--g);color:var(--forest);text-decoration:none;border-bottom:3px solid var(--lawn);padding-bottom:2px}
+.link:hover{color:var(--mulch)}
+.hours{margin:30px 0 0;font:500 15px var(--g);color:var(--mute);display:flex;align-items:center;gap:10px}
+.hours::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lawn)}
+.hero-photo{position:relative;clip-path:ellipse(100% 78% at 100% 50%);background:var(--mulch)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero-photo::before{content:"";position:absolute;inset:0;clip-path:ellipse(100% 78% at 100% 50%);box-shadow:inset 14px 0 0 var(--mulch);z-index:1;pointer-events:none}
+
+/* yard plan */
+.yard{background:var(--forest);color:#e7efe6;padding:clamp(64px,8vw,110px) 0}
+.y-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.yard h2{font-size:clamp(40px,4.6vw,64px);color:#fff}
+.y-copy>p{color:#b4c5b7;margin:16px 0 26px;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:700 16px/1 var(--g);color:#e7efe6;background:transparent;border:2px solid #3c5a46;padding:13px 18px;border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips button:hover{border-color:var(--lawn2)}
+.chips button[aria-pressed=true]{background:var(--lawn2);border-color:var(--lawn2);color:var(--forest)}
+.picked{font:500 15px/1.5 var(--g);color:var(--lawn2);margin:22px 0 18px;min-height:1.5em}
+.yard .link{color:#fff}
+.plan{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.plan .lawn{fill:var(--lawn)}
+.plan .stripes rect{fill:#7dbb44}
+.plan .stripes,.plan .fert,.plan .spray{opacity:0;transition:opacity .6s}
+.plan .fert circle{fill:#f4f1e6}
+.plan .weeds{transition:opacity .6s}
+.plan .wl{fill:#3e6b23}.plan .wf{fill:#f2d03b}
+.plan .drive{fill:#cfcab8}.plan .walk{fill:#ddd8c6}
+.plan .bed{fill:var(--mulch)}
+.plan .shrubs circle{fill:#2f5d2a}
+.plan .house{fill:#33433a}.plan .ridge{fill:none;stroke:#4c5e53;stroke-width:3}
+.plan .edge{fill:none;stroke:#f4f1e6;stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.plan .spray path{fill:none;stroke:#d8f0ff;stroke-width:3;stroke-linecap:round;stroke-dasharray:4 7}
+.plan .heads circle{fill:#1d3427}
+.plan.stripes .stripes,.plan.fert .fert,.plan.spray .spray{opacity:1}
+.plan.weeds .weeds{opacity:0}
+.plan.edge .edge{stroke-dashoffset:0}
+.plan.spray .spray path{animation:mist 1.4s linear infinite}
+@keyframes mist{to{stroke-dashoffset:-22}}
+
+/* their own words */
+.words{padding:clamp(64px,8vw,104px) 0}
+.w-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+blockquote p{margin:0;font:400 clamp(30px,3.4vw,46px)/1.2 var(--serif);font-style:italic;color:var(--forest);text-wrap:balance}
+blockquote cite{display:block;margin-top:20px;font:600 15px var(--g);font-style:normal;color:var(--mute)}
+blockquote cite::before{content:"";display:inline-block;width:28px;height:3px;background:var(--mulch);vertical-align:middle;margin-right:12px}
+.words img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:120px 14px 14px 14px}
+
+/* request */
+.request{padding:clamp(72px,9vw,112px) 0;background:#e9e5d4}
+.req-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,80px);align-items:start}
+.request h2{font-size:clamp(42px,5vw,68px)}
+.req-copy p{color:var(--mute);margin:18px 0 22px;max-width:32ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:800 34px/1 var(--g);color:var(--forest);text-decoration:none;letter-spacing:-.02em}
+.req-copy .addr{margin:14px 0 0;font:500 15px/1.6 var(--g)}
+.f{display:grid;gap:16px;background:#fff;padding:32px;border-radius:14px;font-family:var(--g)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1.5px solid #d6d1bf;border-radius:10px;background:var(--cream);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--forest);outline:none;box-shadow:0 0 0 3px rgba(140,201,78,.4);background:#fff}
+.f button[type=submit]{font:inherit;font-weight:800;font-size:18px;background:var(--lawn2);color:var(--forest);border:0;padding:17px;border-radius:10px;cursor:pointer}
+.f button[type=submit]:hover{background:var(--lawn-d)}
+.f .photo-pick input{padding:8px}
+.f .photo-pick[data-note]::after{content:attr(data-note);font-weight:400}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:700;color:#3f7a2a}
+.booking-received h2{font-size:40px}
+.booking-received a{color:var(--forest);font-weight:800}
+
+footer{background:var(--forest);color:#b4c5b7;padding:52px 0 28px;font:400 15px/1.6 var(--g)}
+.foot-in{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+footer .brand img{height:56px}
+.foot-nap{display:grid;gap:6px;justify-items:end;text-align:right}
+.foot-nap a{font-weight:800;font-size:30px;line-height:1.1;color:#fff;text-decoration:none}
+.foot-nap a.fb{font-size:15px;color:var(--lawn2)}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #2c4636;font-size:13px}
+.credit span{opacity:.5;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero-in{grid-template-columns:minmax(0,1fr);padding-left:0;min-height:0}
+  .hero-photo{order:-1;height:300px;clip-path:ellipse(120% 100% at 50% 0)}
+  .hero-photo::before{display:none}
+  .hero-copy{padding:36px var(--gut) 56px}
+  .y-in,.w-in,.req-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .top-in{height:68px;justify-content:space-between}
+  .brand img{height:38px}
+  .top-call{background:transparent;color:var(--forest);border:2px solid var(--forest);padding:7px 11px;font-size:14px}
+  .hero-photo{height:220px}
+  .hero-copy{padding-top:26px}
+  .hero h1{font-size:clamp(40px,11.5vw,52px)}
+  .lede{font-size:17px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center}
+  .hours{margin-top:22px}
+  .f{padding:22px 18px}.f .two{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start;text-align:left}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--lawn2);color:var(--forest);font:800 17px var(--g);text-decoration:none;padding:15px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(150%);transition:transform .3s}
+  .callbar.on{transform:none}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
