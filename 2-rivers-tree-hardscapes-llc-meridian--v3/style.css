@@ -1,0 +1,175 @@
+/* 2 Rivers Tree & Hardscapes. From THEIR round Facebook logo: lime ring #a9c966, tree green #2f8a3d, river blue #3a78b8
+   (the one action colour), black serif lettering. Deep green #1d4f27 (darkened from their tree green) and stone cream
+   #f3f1ea are OURS. Type: Crimson Pro = their serif; Public Sans body. Motif: the badge scene top to bottom (trees,
+   rock wall, two river lines). Moments: the river divider flows with the scroll; the Trees / Hardscapes halves. */
+:root{--lime:#a9c966;--green:#2f8a3d;--deep:#1d4f27;--deep2:#173f1f;--river:#3a78b8;--river-d:#2f659c;--cream:#f3f1ea;--ink:#141a14;--mute:#4f5a50;--line:#dcd8cb;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--serif:'Crimson Pro',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif;
+  --edge:max(var(--gut),calc((100vw - var(--wrap)) / 2 + var(--gut)))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 18px/1.6 var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure,blockquote{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--river);outline-offset:3px}
+.sample{margin:0;background:var(--deep2);color:#d2dccd;font-size:13px;text-align:center;padding:7px 16px}
+
+/* header: their badge scene + serif name */
+.hdr{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.hdr.solid{box-shadow:0 8px 24px rgba(20,26,20,.08)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 3px var(--lime)}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:700 30px/1 var(--serif)}
+.b-t small{font:600 14px/1.2 var(--serif);font-style:italic;color:var(--deep);margin-top:2px}
+.hdr nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.hdr nav a{text-decoration:none}
+.hdr nav a:hover{color:var(--river)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--river);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--river-d)}
+.hdr-call .s{display:none}
+.btn,.hdr-call,.callbar,.f button,.h-tab,.sv{-webkit-tap-highlight-color:transparent}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active{transform:scale(.95)}
+
+/* hero: full-bleed split, photo ends in a river edge */
+.hero{position:relative;background:var(--cream)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;min-height:min(640px,78vh)}
+.hero-copy{padding:56px 48px 96px var(--edge)}
+.hero h1{font-size:clamp(48px,5.6vw,82px);color:var(--deep)}
+.lede{font-size:20px;line-height:1.5;margin:22px 0 32px;max-width:34ch;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--river);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:17px 28px;border-radius:999px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--river-d)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--deep);border-bottom:2px solid var(--lime);padding-bottom:2px}
+.link svg{transition:transform .15s}
+.link:hover svg{transform:translateX(4px)}
+.link:active{opacity:.7}
+.hero-pic{align-self:stretch;clip-path:url(#riverEdge)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;min-height:520px}
+.river{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:70px;display:block;pointer-events:none}
+.river .bank{fill:var(--deep)}
+.river path.r1,.river path.r2{fill:none;stroke-linecap:round}
+.river .r1{stroke:var(--river);stroke-width:12;stroke-dasharray:90 24}
+.river .r2{stroke:#fff;stroke-width:6;stroke-dasharray:50 30}
+
+/* Gary: lime band like their ring, full badge */
+.gary{background:var(--deep);color:#fff;padding:80px 0 88px}
+.gary-in{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:center}
+.badge{width:220px;border-radius:50%;box-shadow:0 0 0 6px var(--deep2),0 0 0 9px var(--lime)}
+.gary h2{font-size:clamp(36px,4vw,56px);color:var(--lime)}
+.gary blockquote{margin-top:18px}
+.gary blockquote p{margin:0;font:600 clamp(24px,2.4vw,34px)/1.3 var(--serif);max-width:30ch}
+.gary cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:#b9cdb6}
+.g-note{margin:18px 0 0;color:#dbe6d6}
+
+/* two halves */
+.sides{padding:96px 0}
+.s-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:36px}
+.s-head h2{font-size:clamp(38px,4.4vw,62px);color:var(--deep)}
+.s-head p{margin:0;max-width:36ch;color:var(--mute)}
+.halves{display:flex;gap:16px;min-height:460px}
+.half{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:flex-grow .5s cubic-bezier(.3,.8,.3,1),border-color .2s}
+.half.open{flex-grow:2.4;border-color:var(--green)}
+.h-tab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:20px 24px;cursor:pointer;font:inherit;color:var(--ink);transition:background .15s,transform .1s}
+.h-tab b{font:700 34px/1 var(--serif);color:var(--deep)}
+.h-tab span{font-size:15px;color:var(--mute)}
+.h-tab:hover{background:#f6f8f0}
+.h-tab:active{transform:scale(.985)}
+.half.open .h-tab{background:var(--lime)}
+.half.open .h-tab span{color:var(--ink)}
+.h-body{position:relative;flex:1;min-height:0}
+.h-body img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.6) brightness(.9);transition:filter .4s}
+.half.open .h-body img{filter:none}
+.h-body ul{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;opacity:0;transform:translateY(8px);transition:opacity .3s .15s,transform .3s .15s}
+.half.open .h-body ul{opacity:1;transform:none}
+.sv{font:600 16px var(--sans);background:#fff;color:var(--ink);border:2px solid #fff;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.sv:hover{border-color:var(--lime)}
+.sv:active{transform:scale(.94)}
+.sv.on{background:var(--river);border-color:var(--river);color:#fff}
+.picked{margin:22px 0 0;font-weight:600;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+
+/* towns */
+.towns{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:80px 0}
+.towns-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center}
+.towns-in img{grid-column:1/7;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:50% 50% 6px 6px / 22% 22% 6px 6px}
+.towns-in>div{grid-column:8/13}
+.towns h2{font-size:clamp(34px,3.6vw,52px);color:var(--deep)}
+.towns p{color:var(--mute);margin:14px 0 20px}
+.towns p a{color:var(--river);font-weight:600}
+
+/* request */
+.request{background:var(--deep);color:#fff;padding:88px 0}
+.req-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.request h2{font-size:clamp(36px,3.8vw,56px);color:var(--lime)}
+.req-copy p{color:#d6e2d2;max-width:34ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:700 32px var(--serif);text-decoration:none;color:#fff;margin-top:6px}
+.req-phone svg{color:var(--lime)}
+.addr{margin:6px 0 0}
+.f{display:grid;gap:14px;background:var(--cream);color:var(--ink);padding:30px;border-radius:6px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid #c9c4b4;border-radius:4px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--river);outline-offset:0;border-color:var(--river)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:700 18px var(--sans);background:var(--river);color:#fff;border:0;border-radius:999px;padding:16px;cursor:pointer;transition:background .15s,transform .1s}
+.f button:hover{background:var(--river-d)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+.booking-received h2{font-size:32px;color:var(--deep)}
+.booking-received a{font-weight:700;color:var(--deep)}
+
+footer{background:var(--deep2);color:#cbd8c7;padding:56px 0 90px}
+.foot-in{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;align-items:center}
+.foot-logo{width:150px;border-radius:50%}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-weight:600}
+.foot-nap a{text-decoration:none;color:#fff}
+.credit{grid-column:1/-1;margin:0;font-size:13px;color:#95a892}
+.credit span{margin:0 6px;color:#4c6249}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hero-in{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-copy{padding:36px var(--gut) 28px}
+  .hero-pic img{min-height:0;aspect-ratio:4/3;object-position:25% 40%}
+  .gary-in,.req-in{grid-template-columns:minmax(0,1fr)}
+  .badge{width:150px}
+  .halves{flex-direction:column;min-height:0}
+  .half,.half.open{flex:none}
+  .half .h-body{flex:none;height:0;transition:height .45s cubic-bezier(.3,.8,.3,1)}
+  .half.open .h-body{height:300px}
+  .towns-in{grid-template-columns:minmax(0,1fr)}
+  .towns-in img,.towns-in>div{grid-column:auto}
+}
+@media (max-width:640px){
+  .hdr-in{height:70px;justify-content:space-between}
+  .brand img{width:46px;height:46px}
+  .b-t b{font-size:25px}
+  .b-t small{font-size:13px}
+  .hdr-call{background:transparent;color:var(--deep);border:2px solid var(--river);padding:8px 16px}
+  .hero h1{font-size:46px}
+  .lede{font-size:18px;margin:14px 0 22px}
+  .acts .btn{width:100%;justify-content:center}
+  .river{height:40px}
+  .gary,.sides,.towns,.request{padding:60px 0}
+  .s-head{display:block}
+  .s-head p{margin-top:10px}
+  .h-tab{padding:16px 18px}
+  .h-tab b{font-size:28px}
+  .f{padding:20px 16px}
+  .f .two{grid-template-columns:minmax(0,1fr)}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot-nap{justify-items:start}
+  .foot-logo{width:110px}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:center;gap:10px;background:var(--river);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:999px;transform:translateY(140%);transition:transform .3s}
+  .callbar.on{transform:none}
+}
+@media (max-width:420px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
