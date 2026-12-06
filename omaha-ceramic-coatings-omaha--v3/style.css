@@ -1,0 +1,133 @@
+/* Omaha Ceramic Coatings (Omaha). Logo THEIRS (listed Facebook picture: name + town match), faithfully redrawn as
+   SVG. Theirs: black #0b0b0c, silver #c9cbcf, white #f4f5f7. Ours: water blue #6fd0f2 (beads + focus only).
+   Signature: "The rain test" canvas: water spreads on the bare half, beads and rolls off on the coated half. */
+:root{--black:#0b0b0c;--black2:#141518;--black3:#1d1f23;--silver:#c9cbcf;--silver-d:#a9acb2;--white:#f4f5f7;--water:#6fd0f2;--mute:#9a9ea6;
+ --wrap:1220px;--gut:clamp(20px,4.5vw,56px);--wide:'Syncopate',system-ui,sans-serif;--body:'Kumbh Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 17px/1.65 var(--body);color:#d9dbdf;background:var(--black);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--body);font-weight:700;margin:0;line-height:1.02;letter-spacing:-.02em;color:var(--white);text-wrap:balance}
+:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+.sample{margin:0;background:#000;color:#a3a7ad;font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #222}
+
+/* header (readable logo: wide name 21px / 18px phone, sub-line 12px / 11px) */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.94);border-bottom:1px solid #26282c}
+.hdr-in{display:flex;align-items:center;gap:28px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+.brand img{width:84px;height:46px}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:700 21px/1 var(--wide);letter-spacing:.02em;white-space:nowrap}
+.b-t small{font:400 12px/1.2 var(--wide);letter-spacing:.3em;text-transform:uppercase;color:var(--silver);margin-top:6px}
+.hdr nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:600;color:var(--silver)}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--white)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--silver);color:var(--black);text-decoration:none;font:700 15px var(--body);padding:12px 18px;border-radius:4px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--white)}
+.hdr-call .s{display:none}
+
+/* every button answers a press */
+.btn,.hdr-call,.callbar,.f button,.pill{-webkit-tap-highlight-color:transparent}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active,.pill:active{transform:scale(.95)}
+
+/* hero: their logo card + photo fading in from the right */
+.hero{position:relative;overflow:hidden;min-height:640px;display:flex;align-items:center}
+.hero-bg{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:30% 50%}
+.hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:linear-gradient(90deg,var(--black) 0%,rgba(11,11,12,.55) 30%,rgba(11,11,12,0) 70%)}
+.hero-in{position:relative;z-index:1;width:100%;padding-top:56px;padding-bottom:70px}
+.hero-logo{width:300px;height:auto;margin:0 0 26px -4px}
+.hero h1{font-size:clamp(46px,5.4vw,80px);max-width:9ch}
+.lede{font-size:19px;max-width:32ch;margin:22px 0 34px;color:#c3c6cc}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--silver);color:var(--black);text-decoration:none;font:700 17px var(--body);padding:18px 26px;border-radius:4px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--white)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--white);text-decoration:none;border-bottom:1px solid var(--water);padding-bottom:4px}
+.link svg{transition:transform .15s}.link:hover svg{transform:translateX(4px)}
+
+/* signature: the rain test */
+.rain{background:var(--black2);padding:100px 0;border-top:1px solid #222}
+.rain-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:34px}
+.rain h2,.request h2{font-size:clamp(38px,4.4vw,60px)}
+.rain-head p{margin:0;color:var(--mute);max-width:42ch}
+.panel{position:relative;border-radius:6px;overflow:hidden;border:1px solid #2c2f34;touch-action:none;cursor:crosshair}
+#cv{display:block;width:100%;height:clamp(320px,36vw,460px)}
+.lab{position:absolute;top:16px;font:700 12px var(--wide);letter-spacing:.14em;text-transform:uppercase;color:var(--white);background:rgba(0,0,0,.55);padding:7px 12px;border-radius:3px;pointer-events:none}
+.lab.l{left:16px}.lab.r{right:16px}
+.rain-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:20px}
+.pill{font:700 16px var(--body);background:var(--silver);color:var(--black);border:0;border-radius:999px;padding:13px 22px;cursor:pointer;transition:background .15s,transform .1s}
+.pill:hover{background:var(--white)}
+.pill.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px #4a4e55}
+.pill.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--silver)}
+.note{font-size:14px;color:#7d828a;margin-left:6px}
+
+/* request */
+.request{padding:100px 0;border-top:1px solid #222}
+.req-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.req-copy p{color:var(--mute);max-width:32ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:700 30px var(--body);color:var(--white);text-decoration:none;margin:6px 0;white-space:nowrap}
+.req-phone svg{color:var(--water)}
+.addr{font-size:15px}
+.req-photo{margin-top:26px}
+.req-photo img{width:100%;height:240px;object-fit:cover;border-radius:6px;filter:grayscale(.35)}
+.f{display:grid;gap:14px;background:var(--black3);padding:30px;border-radius:6px;border-top:2px solid var(--silver)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d9dbdf}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--white);padding:12px 14px;border:1px solid #3a3d43;border-radius:4px;background:#111214;width:100%}
+.f input::placeholder,.f textarea::placeholder{color:#767b83}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--water);outline-offset:0;border-color:var(--water)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:700 17px var(--body);background:var(--silver);color:var(--black);border:0;border-radius:4px;padding:16px;cursor:pointer;transition:background .15s,transform .1s}
+.f button:hover{background:var(--white)}
+.fine{font-size:13px;color:var(--mute)}
+.fine a{color:var(--silver)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600;color:var(--white)}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+
+footer{background:#000;padding:56px 0 96px;border-top:1px solid #222}
+.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:center}
+.foot-logos{display:flex;align-items:center;gap:20px}
+.foot-logo{width:220px;height:auto}
+.orig{display:grid;gap:6px;max-width:150px}
+.orig img{width:96px;height:96px;border:1px solid #2c2f34}
+.orig figcaption{font-size:12px;color:#7d828a;line-height:1.35}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-size:16px;color:var(--silver)}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #222;font-size:14px;color:#7d828a}
+.credit span{color:#444;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}.hdr-call{margin-left:auto}
+  .rain-head,.req-in{grid-template-columns:1fr;gap:20px}
+  .req-in{gap:36px}
+}
+@media (max-width:640px){
+  .hdr-in{height:66px;gap:10px;justify-content:space-between}
+  .brand{gap:6px}.brand img{width:44px;height:24px}
+  .b-t b{font-size:18px;letter-spacing:-.04em}.b-t small{font-size:11px;letter-spacing:.24em}
+  .hdr-call{padding:8px 13px;font-size:15px;gap:6px;background:transparent;color:var(--white);border:1.5px solid var(--silver)}
+  .hero{min-height:0;display:block}
+  .hero-bg{position:relative;width:100%;height:200px}
+  .hero::after{top:0;bottom:auto;width:100%;height:200px;background:linear-gradient(0deg,var(--black) 0%,rgba(11,11,12,0) 60%)}
+  .hero-in{padding-top:0;padding-bottom:48px;margin-top:-64px}
+  .hero-logo{width:200px;height:auto;margin:0 0 14px -2px}
+  .hero h1{font-size:clamp(38px,10.5vw,46px)}
+  .lede{font-size:16px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center}
+  .rain,.request{padding:64px 0}
+  #cv{height:340px}
+  .lab{font-size:10px;padding:6px 8px;top:10px}.lab.l{left:10px}.lab.r{right:10px}
+  .note{margin-left:0;width:100%}
+  .f{padding:20px}.f .two{grid-template-columns:1fr}
+  .req-phone{font-size:27px}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--silver);color:var(--black);
+    text-decoration:none;font:700 17px var(--body);padding:15px;border-radius:4px;transform:translateY(140%);transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .callbar.on{transform:none}
+}
+@media (max-width:420px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

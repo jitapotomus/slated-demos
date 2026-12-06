@@ -1,0 +1,146 @@
+/* NJ Luxury Auto Detailing (Omaha). No brand found (listed Facebook shows another name: rejected). Logo made from
+   the NAME: an NJ serif monogram with a stitched seam. ALL OURS: espresso #1c1512, cognac #9a5a2e (action) /
+   #c98a52 (details on dark), cream stitching #f2e9dc, brass #b8925a.
+   Signatures: before/after drag over a polishing photo; seams that stitch themselves in on scroll. */
+:root{--esp:#1c1512;--esp2:#2a201b;--cog:#9a5a2e;--cog-d:#7d4623;--cog-l:#c98a52;--cream:#f2e9dc;--cream2:#e9dccb;--brass:#b8925a;--ink:#221a16;--mute:#6a5d54;
+ --wrap:1220px;--gut:clamp(20px,4.5vw,56px);--serif:'Cormorant Garamond',Georgia,serif;--body:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 17px/1.65 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--cog-l);outline-offset:3px}
+.sample{margin:0;background:#0e0a08;color:#c4b8ab;font-size:13px;text-align:center;padding:7px 16px}
+
+/* header (readable logo: name 28px / 23px phone, sub-line 12px / 11px) */
+.hdr{position:sticky;top:0;z-index:20;background:var(--esp);border-bottom:1px solid rgba(184,146,90,.35)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:80px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.brand img{width:46px;height:48px}
+.b-t{display:flex;flex-direction:column;line-height:1}
+.b-t b{font:600 28px/1 var(--serif)}
+.b-t small{font:600 12px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--cog-l);margin-top:4px;white-space:nowrap}
+.hdr nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:600;color:#e3d7c8}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--cog-l)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--brass);color:var(--cream);text-decoration:none;font:600 15px var(--body);padding:12px 18px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--cog)}
+.hdr-call .s{display:none}
+
+/* every button answers a press */
+.btn,.hdr-call,.callbar,.f button{-webkit-tap-highlight-color:transparent}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active{transform:scale(.96)}
+
+/* hero */
+.hero{background:var(--esp);color:var(--cream);padding:64px 0 90px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(52px,6vw,92px)}
+.hero h1 em{display:block;font-style:italic;color:var(--cog-l)}
+.lede{font-size:18px;max-width:34ch;margin:26px 0 36px;color:#d3c6b7}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cog);color:#fff;text-decoration:none;font:700 17px var(--body);padding:18px 28px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--cog-d)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cream);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:4px}
+.link.dark{color:var(--ink);border-color:var(--cog)}
+.link svg{transition:transform .15s}.link:hover svg{transform:translateX(4px)}
+.hero-photo{position:relative;padding:14px}
+.hero-photo img{width:100%;height:clamp(340px,36vw,500px);object-fit:cover;object-position:35% 50%}
+
+/* stitched seams: dash lines that draw themselves in */
+.seam{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.seam rect,.seam-line path{fill:none;stroke:var(--cog-l);stroke-width:1.6;stroke-dasharray:7 6}
+.seam rect{stroke:var(--brass)}
+.seam-line{display:block;width:100%;height:10px;position:absolute;top:18px;left:0}
+.seam-line path{stroke:var(--cog);clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1)}
+.seam-line.sewn path{clip-path:inset(0 0 0 0)}
+.s-hero{clip-path:inset(0 100% 100% 0);animation:sew 1.8s .3s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes sew{to{clip-path:inset(0 0 0 0)}}
+
+/* signature: drag the line */
+.shine{position:relative;padding:110px 0}
+.shine-in{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;align-items:center}
+.shine h2,.detail h2,.request h2{font-size:clamp(42px,4.6vw,66px)}
+.shine-copy p{color:var(--mute);max-width:30ch;margin:16px 0 0}
+.shine-copy .note{font-size:14px;font-style:italic}
+.cmp{--x:50%;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 26px 50px rgba(28,21,18,.22)}
+.cmp>img{width:100%;height:clamp(300px,34vw,460px);object-fit:cover}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp-before img{width:100%;height:100%;object-fit:cover;filter:saturate(.45) brightness(.82) contrast(.78) sepia(.25) blur(.6px)}
+.cmp-before::after{content:"";position:absolute;inset:0;background:rgba(150,130,100,.18)}
+.tag{position:absolute;top:16px;font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(28,21,18,.7);padding:6px 10px}
+.t-l{left:16px}.t-r{right:16px}
+.cmp-knob{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--cream);transform:translateX(-1px);pointer-events:none}
+.cmp-knob span{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--cog);border:2px solid var(--cream);transition:transform .12s}
+.cmp-knob span::before,.cmp-knob span::after{content:"";position:absolute;top:50%;width:0;height:0;border:7px solid transparent;margin-top:-7px}
+.cmp-knob span::before{left:7px;border-right-color:var(--cream)}.cmp-knob span::after{right:7px;border-left-color:var(--cream)}
+.cmp.drag .cmp-knob span{transform:scale(.9)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* every corner of it */
+.detail{background:var(--cream2);padding:100px 0}
+.det-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.parts{list-style:none;margin:28px 0 30px;padding:0}
+.parts li{font:500 34px/1.1 var(--serif);padding:14px 0;border-bottom:1px solid rgba(154,90,46,.35)}
+.parts li:first-child{border-top:1px solid rgba(154,90,46,.35)}
+.det-photo img{width:100%;height:clamp(300px,32vw,440px);object-fit:cover}
+
+/* request */
+.request{position:relative;padding:110px 0 100px}
+.req-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.req-copy p{color:var(--mute);max-width:32ch}
+.req-phone{display:inline-flex;align-items:center;gap:10px;font:600 38px var(--serif);color:var(--cog);text-decoration:none;margin:8px 0;white-space:nowrap}
+.addr{font-size:15px}
+.f{display:grid;gap:14px;background:#fff;padding:32px;border-top:3px solid var(--cog)}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid #d7c9b7;border-radius:0;background:#fffdf9;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--cog);outline-offset:0;border-color:var(--cog)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:700 17px var(--body);background:var(--esp);color:var(--cream);border:0;padding:17px;cursor:pointer;transition:background .15s,transform .1s}
+.f button:hover{background:var(--cog)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+
+footer{background:var(--esp);color:#d3c6b7;padding:56px 0 96px}
+.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:center}
+.foot-logo{width:280px;height:auto}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-size:16px}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid rgba(184,146,90,.3);font-size:14px;color:#a89a8b}
+.credit span{color:#6e6055;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}.hdr-call{margin-left:auto}
+  .hero-in,.shine-in,.det-in,.req-in{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:640px){
+  .hdr-in{height:66px;gap:10px;justify-content:space-between}
+  .brand{gap:8px}.brand img{width:38px;height:40px}
+  .b-t b{font-size:23px}.b-t small{font-size:11px;letter-spacing:.1em}
+  .hdr-call{padding:9px 13px;font-size:15px;gap:6px}
+  .hero{padding:24px 0 56px}
+  .hero-in{gap:20px}
+  .hero-photo{order:-1;padding:10px}
+  .hero-photo img{height:200px}
+  .hero h1{font-size:clamp(42px,11.5vw,52px)}
+  .lede{font-size:16px;margin:16px 0 24px}
+  .btn{width:100%;justify-content:center}
+  .shine,.detail,.request{padding:64px 0}
+  .cmp>img{height:260px}
+  .parts li{font-size:28px;padding:10px 0}
+  .det-photo img{height:240px}
+  .f{padding:20px}.f .two{grid-template-columns:1fr}
+  .req-phone{font-size:31px}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start}.foot-logo{width:230px}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--cog);color:#fff;
+    text-decoration:none;font:700 17px var(--body);padding:15px;transform:translateY(140%);transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .callbar.on{transform:none}
+}
+@media (max-width:420px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s-hero{animation:none;clip-path:none}.seam-line path{transition:none}}

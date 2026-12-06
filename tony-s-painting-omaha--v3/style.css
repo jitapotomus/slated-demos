@@ -1,0 +1,130 @@
+/* Tony's Painting (Omaha). No confirmed brand (listed Facebook picture can't be tied to this phone/town: NOT used,
+   not its red). Logo made from the NAME: a sign-painter's script "Tony's" on a gold swash. ALL OURS: bottle green
+   #1e4a3a, sign gold #d4a84b (script, pinstripes, actions with dark text), cream #f4ecd9, ink #1d1d1b, brick #c4512f.
+   Signatures: the hero script letters itself in; "A steady hand" cuts in a ceiling line as you scroll. */
+:root{--green:#1e4a3a;--green-d:#143529;--gold:#d4a84b;--gold-l:#e6c27a;--cream:#f4ecd9;--cream2:#ebe0c8;--ink:#1d1d1b;--brick:#c4512f;--mute:#5b5a52;
+ --wrap:1220px;--gut:clamp(20px,4.5vw,56px);--slab:'Crete Round',Georgia,serif;--body:'Cabin',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 18px/1.6 var(--body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--slab);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sample{margin:0;background:var(--ink);color:#cfccc2;font-size:13px;text-align:center;padding:7px 16px}
+
+/* header on green (readable logo: script letters ~44px / 36px tall, "Painting" 13px / 11px) */
+.hdr{position:sticky;top:0;z-index:20;background:var(--green);border-bottom:3px double var(--gold)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:80px}
+.brand{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:var(--cream)}
+.brand img{height:56px;width:auto}
+.brand small{font:400 13px/1 var(--slab);letter-spacing:.24em;text-transform:uppercase;padding-bottom:12px;color:var(--cream)}
+.hdr nav{display:flex;gap:30px;margin-left:auto;font-size:16px;font-weight:600;color:var(--cream)}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--gold-l)}
+.hdr-call{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);text-decoration:none;font:700 16px var(--body);padding:12px 18px;border-radius:3px;white-space:nowrap;transition:background .15s,transform .1s}
+.hdr-call:hover{background:var(--gold-l)}
+.hdr-call .s{display:none}
+
+/* every button answers a press */
+.btn,.hdr-call,.callbar,.f button{-webkit-tap-highlight-color:transparent}
+.btn:active,.hdr-call:active,.callbar:active,.f button:active{transform:scale(.96)}
+
+/* hero: a sign board with pinstripes, photo panel on the right */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;background:var(--green);min-height:620px}
+.sign{display:flex;align-items:center;padding:56px var(--gut) 64px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)))}
+.sign-in{position:relative;padding:44px 48px 48px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;color:var(--cream);max-width:640px}
+.sign-in::before,.sign-in::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--gold);border-radius:50%;top:-9px;left:-9px;background:var(--green)}
+.sign-in::after{left:auto;right:-9px}
+.sig img{height:clamp(96px,10vw,136px);width:auto;clip-path:inset(0 100% 0 0);animation:letter .9s .1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes letter{to{clip-path:inset(0 0 0 0)}}
+.sig-sub{font:400 15px/1 var(--slab);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);margin:6px 0 26px 8px}
+.sig-sub span{margin:0 8px}
+.hero h1{font-size:clamp(34px,3.4vw,50px);color:#fff}
+.lede{font-size:19px;max-width:36ch;margin:16px 0 30px;color:#cfdcd4}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);text-decoration:none;font:700 18px var(--body);padding:17px 26px;border-radius:3px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--gold-l)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.link.dark{color:var(--ink);text-decoration-color:var(--brick)}
+.link svg{transition:transform .15s}.link:hover svg{transform:translateX(4px)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 45%}
+
+/* signature: a steady hand */
+.hand{padding:110px 0}
+.hand-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.hand h2,.estimate h2{font-size:clamp(38px,4.2vw,58px)}
+.hand-copy p{color:var(--mute);max-width:32ch;margin:16px 0 24px}
+.corner{border:2px solid var(--green);outline:1px solid var(--green);outline-offset:5px;background:#fff;overflow:hidden}
+#corner{display:block;width:100%;height:auto}
+
+/* the work: two photos on a pinstriped band */
+.work{background:var(--cream2);padding:90px 0;border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
+.work-in{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.work figure{display:grid;gap:14px}
+.work img{width:100%;height:clamp(280px,30vw,400px);object-fit:cover}
+.work figcaption{display:flex;flex-direction:column;font-size:17px;color:var(--mute)}
+.work figcaption b{font:400 26px var(--slab);color:var(--green)}
+
+/* estimate */
+.estimate{background:var(--green);color:#cfdcd4;padding:100px 0}
+.estimate h2{color:#fff}
+.est-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.est-copy p{max-width:32ch}
+.est-phone{display:inline-flex;align-items:center;gap:10px;font:400 34px var(--slab);color:var(--gold-l);text-decoration:none;margin:8px 0;white-space:nowrap}
+.addr{font-size:16px;color:#9fbbae}
+.f{display:grid;gap:14px;background:var(--cream);color:var(--ink);border-radius:3px;padding:30px;outline:1px solid var(--gold);outline-offset:6px}
+.f label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1.5px solid #d4c7aa;border-radius:3px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:700 18px var(--body);background:var(--green);color:#fff;border:0;border-radius:3px;padding:16px;cursor:pointer;transition:background .15s,transform .1s}
+.f button:hover{background:var(--green-d)}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+
+footer{padding:56px 0 96px}
+.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:center}
+.foot-logo{width:210px;height:auto}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-size:16px}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #d9cdb2;font-size:14px;color:var(--mute)}
+.credit span{color:#c0b498;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:980px){
+  .hdr nav{display:none}.hdr-call{margin-left:auto}
+  .hero{grid-template-columns:1fr}
+  .sign{padding:44px var(--gut) 52px}
+  .hero-photo{order:-1}.hero-photo img{height:300px}
+  .hand-in,.est-in{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:640px){
+  .hdr-in{height:68px;gap:10px;justify-content:space-between}
+  .brand{gap:6px}.brand img{height:46px}.brand small{font-size:11px;letter-spacing:.16em;padding-bottom:10px}
+  .hdr-call{padding:8px 13px;font-size:15px;gap:6px;background:transparent;color:var(--gold-l);border:2px solid var(--gold)}
+  .hero-photo img{height:190px;object-position:30% 30%}
+  .sign{padding:30px var(--gut) 40px}
+  .sign-in{padding:24px 20px 26px;outline-offset:4px}
+  .sig img{height:74px}
+  .sig-sub{font-size:12px;margin:4px 0 16px 4px;letter-spacing:.16em}
+  .hero h1{font-size:30px}
+  .lede{font-size:17px;margin:12px 0 22px}
+  .btn{width:100%;justify-content:center}
+  .acts{gap:14px}
+  .hand,.work,.estimate{padding:64px 0}
+  .work-in{grid-template-columns:1fr}.work img{height:240px}
+  .f{padding:20px;outline-offset:4px}.f .two{grid-template-columns:1fr}
+  .est-phone{font-size:28px}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);
+    text-decoration:none;font:700 18px var(--body);padding:15px;border-radius:3px;transform:translateY(140%);transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .callbar.on{transform:none}
+}
+@media (max-width:420px){.hdr-call .n{display:none}.hdr-call .s{display:inline}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sig img{animation:none;clip-path:none}}
