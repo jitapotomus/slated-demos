@@ -131,7 +131,11 @@ footer .brand img{height:56px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* readable header logo (founder 2026-12-06: logo + its small text too small) */
-header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:68px!important;width:auto!important;max-width:none!important}
-@media(max-width:600px){header a[href^="tel:"]{white-space:nowrap!important}}
-@media(max-width:600px){header div.wrap.top-in > a.brand:nth-of-type(1) > img{height:43px!important;width:auto!important;max-width:none!important}}
+/* readable header logo (founder 2026-12-06): compact HTML lockup, name 24px / 19px phone, sub-line 14px / 12px */
+.hb{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.hb img{width:52px;height:52px}
+.hb-t{display:flex;flex-direction:column;line-height:1}
+.hb-t b{font:900 25px/1 var(--head);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.hb-t small{font:700 14px/1.2 var(--head);color:var(--teal);margin-top:4px;white-space:nowrap}
+@media(max-width:600px){.hb{gap:9px}.hb img{width:40px;height:40px}.hb-t b{font-size:19px}.hb-t small{font-size:12px}
+  header a[href^="tel:"]{white-space:nowrap;padding:8px 10px;font-size:15px;gap:6px}}
