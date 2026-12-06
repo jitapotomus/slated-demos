@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="VP Fence mark">
+  <!-- Faithful redraw of the VP over the white picket fence from their Facebook logo (Slated Studio). -->
+  <rect width="200" height="200" fill="#000"/>
+  <g fill="#fff"><rect x="14" y="70" width="172" height="9"/><rect x="14" y="98" width="172" height="9"/>
+  <path d="M22 58l7-8 7 8v62H22zM164 58l7-8 7 8v62h-14z"/></g>
+  <path fill="#2a5cff" d="M40 22h28l12 74 12-74h24L98 132H60zM112 22h34c24 0 34 14 34 34s-10 34-34 34h-8v42h-26zM138 44v24h5c8 0 11-5 11-12s-3-12-11-12z" fill-rule="evenodd"/>
+  <rect x="20" y="146" width="160" height="34" fill="#7ff5e6"/>
+</svg>

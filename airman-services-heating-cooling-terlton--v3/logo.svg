@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80" role="img" aria-label="Airman Services drop mark: flame and snowflake">
+<!-- Faithful redraw of the flame-and-snowflake drop in their Facebook logo (Slated Studio). -->
+<path d="M30 2C24 14 6 33 6 53a24 24 0 0 0 48 0C54 33 36 14 30 2Z" fill="#d0382c"/>
+<path d="M14 40c6 2 10 8 9 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+<circle cx="30" cy="55" r="19" fill="#2a5db0"/>
+<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M30.0 42.0L30.0 68.0"/><path d="M41.3 48.5L18.7 61.5"/><path d="M41.3 61.5L18.7 48.5"/><path d="M30.0 63.0l-2.6 -3.1"/><path d="M30.0 63.0l2.6 -3.1"/><path d="M23.1 59.0l1.4 -3.8"/><path d="M23.1 59.0l3.9 0.7"/><path d="M23.1 51.0l3.9 -0.7"/><path d="M23.1 51.0l1.4 3.8"/><path d="M30.0 47.0l2.6 3.1"/><path d="M30.0 47.0l-2.6 3.1"/><path d="M36.9 51.0l-1.4 3.8"/><path d="M36.9 51.0l-3.9 -0.7"/><path d="M36.9 59.0l-3.9 0.7"/><path d="M36.9 59.0l-1.4 -3.8"/></g>
+</svg>

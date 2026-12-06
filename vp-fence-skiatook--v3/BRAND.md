@@ -1,0 +1,13 @@
+# Brand Card: VP Fence (Skiatook, OK)
+
+- Source: good. Facebook page picture (listed by BBB as their website) = their logo: black square, huge royal-blue condensed "VP" in front of a white picket fence, aqua/mint block-caps "FENCE". BBB: owner Chris Preslar, Melissa Preslar office manager, business started 8/1/2015, phone + address 17917 N Javine Hill Rd, Skiatook OK 74070. Alignable snippet: free estimates. Services (research list): wood, vinyl, chain link, farm fencing, gates, fence repair, fence staining. NOT used: second phone (918) 894-3759 (directories only), "4 reviews" (no rating or text), "husband and wife" (not stated anywhere; the page says only owner + office manager + "the Preslars").
+- Logo: THEIRS. The file is a 200 px avatar of plain block lettering, so the hero lockup is TYPESET from it (Anton for "VP" and "FENCE", white picket SVG behind the VP exactly like the logo) and logo.svg (favicon) is a faithful redraw of the VP over the pickets. Sample bar says the lettering is typeset from their logo. Ask for the original file at kickoff.
+- Palette: THEIRS: black #000 (page), royal blue #2a5cff (VP, picked buttons, link underlines, 2015), aqua #7ff5e6 (FENCE, call buttons, family band), white (pickets, headings). OURS: soft black #0b0d12 (bands), mist #c9d3e6 body text, dim #8a93a6. Blue only at display size or as a fill under white text (4.1:1 large); aqua buttons carry black text.
+- Type: Anton (the logo's heavy condensed caps) + Sofia Sans (body). Not used by any other v3 site.
+- Motif + signature moment: THE LOGO IS THE HERO (giant VP in front of pickets, FENCE under it). "Pick your fence": seven buttons (their seven services) redraw a full-width fence over a strip of grass: wood boards, white vinyl pickets with post caps, chain link mesh, farm wire on wood posts, a Z-brace gate, a missing board that drops back in (repair), a stain wash sweeping across (staining). A pick fills the estimate form. Aqua "2015" family band.
+- Story: Skiatook-area owners needing a fence / believe: a family outfit that's done this since 2015 and does every kind / proof: BBB owner + start date, free estimates / action: call or estimate form.
+- Structure (different from the 24 others): black poster hero with the logo lockup beside the headline, full-bleed photo, interactive fence band, 4-up photo strip, aqua year band, dark form.
+- Mood: bold, plain-spoken, family.
+- WAIVED: check.py B4 flags "FENCE" as tracked caps: it is the second word of their logo lockup, not an eyebrow.
+- Photos: Pexels stand-ins (new wood privacy fence, white vinyl rail, chain link, wood gate, stain brush). None are theirs.
+- ASSUMED (confirm): one-line definitions of each fence type; "around Skiatook" (only the address is known, no service towns).

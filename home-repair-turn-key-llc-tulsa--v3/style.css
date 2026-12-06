@@ -1,0 +1,158 @@
+/* Home Repair Turn Key LLC (Tulsa). Built around THEIR Facebook card: black house, gold ornate key through it,
+   peach watercolor ground, bold sans name, italic "General remodeling". THEIRS: ink #111, key gold #c9a24b,
+   peach #f5c9b0. OURS: paper #fbf3ee, dark gold #7d5f17 for small gold text on light grounds (AA).
+   Signature: the key turns in a big black front door and the door swings open on the work. */
+:root{--ink:#111;--ink2:#1d1b1a;--gold:#c9a24b;--gold-d:#7d5f17;--peach:#f5c9b0;--peach2:#f9dccb;--paper:#fbf3ee;--mute:#5a4f49;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--disp:'Rubik',system-ui,sans-serif;--body:'Libre Franklin',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 18px/1.6 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.05;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold-d);outline-offset:3px}
+.sample{margin:0;background:var(--ink);color:#d9cfc8;font-size:13px;text-align:center;padding:7px 16px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(251,243,238,.94);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.solid{border-color:#e6d6cc}
+.hdr-in{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.brand img{width:52px}
+.brand b{font-weight:800}
+.hdr nav{display:flex;gap:24px;margin-left:auto;font-size:16px}
+.hdr nav a{text-decoration:none;color:var(--mute)}
+.hdr nav a:hover{color:var(--ink)}
+.hdr-call{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font:600 16px var(--body);padding:11px 18px;border-radius:4px}
+.hdr-call:hover{background:#333}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 72px}
+.wash{position:absolute;inset:-4% -6% auto auto;width:62%;height:100%;z-index:0}
+.wash path{fill:var(--peach);opacity:.55}
+.wash path+path{fill:var(--peach2);opacity:.7}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
+.free{margin:0 0 18px;font:italic 500 19px var(--body);color:var(--gold-d)}
+.hero h1{font-size:clamp(46px,6vw,84px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--gold-d)}
+.lede{font-size:20px;max-width:30ch;margin:22px 0 32px;color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font:600 19px var(--body);padding:17px 26px;border-radius:4px;transition:transform .15s,background .15s}
+.btn:hover{background:#333}.btn:active{transform:translateY(1px)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;text-decoration-thickness:2px}
+.link svg{transition:transform .15s}.link:hover svg{transform:translateX(3px)}
+
+/* the house + door (signature) */
+.entry{position:relative;width:min(100%,500px);aspect-ratio:100/110;justify-self:end}
+.shell{position:absolute;inset:0;width:100%;height:100%}
+.shell path{fill:var(--ink)}
+.opening{position:absolute;left:17%;top:47%;width:66%;height:48%;perspective:1100px;background:var(--ink2)}
+.opening img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.leaf{position:absolute;inset:0;background:#191716;transform-origin:left center;transform-style:preserve-3d;display:grid;grid-template-rows:1fr 1fr;gap:10%;padding:9% 11%;
+  box-shadow:inset 0 0 0 2px #2b2725;transition:transform .6s cubic-bezier(.6,.05,.25,1) .35s}
+.panel{border:2px solid #3a3330;border-radius:2px}
+.lock{position:absolute;right:5%;top:50%;width:34%;transform:translateY(-50%);color:var(--gold);display:flex}
+.lock::before{content:"";position:absolute;left:-4px;top:50%;width:10px;height:22px;transform:translateY(-50%);background:var(--gold);border-radius:3px}
+.turn{width:100%;height:auto;aspect-ratio:60/24;transform-origin:center;transition:transform .35s ease-in-out}
+.entry.open .turn{transform:scaleY(-1) rotate(0deg)}
+.entry.open .leaf{transform:rotateY(-104deg)}
+.entry.open .leaf .lock{opacity:.9}
+
+/* work rows */
+.work{padding:96px 0 40px}
+.work h2,.owner h2,.estimate h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.row figure{position:relative}
+.row figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.row figure::after{content:"";position:absolute;left:-14px;bottom:-14px;width:38%;height:46%;background:var(--peach);z-index:-1;border-radius:4px}
+.row.flip{grid-template-columns:1fr 1.25fr}
+.row.flip figure{order:2}
+.row.flip figure::after{left:auto;right:-14px;background:var(--gold);opacity:.45}
+.row h3{font-size:32px;font-weight:700;margin-bottom:12px}
+.row p{margin:0 0 20px;max-width:38ch;color:var(--ink2)}
+
+/* owner + plaques */
+.owner{background:var(--ink);color:#efe6e0;padding:96px 0;margin-top:72px}
+.owner-in{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.owner h2{color:var(--paper)}
+.owner p{color:#cfc4bd;max-width:40ch;margin:20px 0 26px}
+.link.light{color:var(--paper)}
+.plaques{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.plaques li{position:relative;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:22px;background:#1b1918;border:1px solid #3a3330;border-radius:6px;padding:20px 26px}
+.plaques li::before,.plaques li::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold)}
+.plaques li::before{left:10px}.plaques li::after{right:10px}
+.plaques b{font:800 52px/1 var(--disp);color:var(--gold);letter-spacing:-.02em}
+.plaques span{color:#ddd2cb;font-size:17px}
+
+/* estimate */
+.estimate{position:relative;overflow:hidden;padding:104px 0}
+.estimate .wash{inset:4% auto auto -10%;width:70%;height:90%}
+.est-in{position:relative;z-index:1;display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.est-copy p{max-width:34ch;color:var(--ink2)}
+.est-phone{display:inline-flex;align-items:center;gap:10px;font:800 32px var(--disp);text-decoration:none;margin:8px 0 4px}
+.addr{color:var(--mute)!important;font-size:16px}
+.card{display:flex;align-items:center;gap:16px;margin-top:28px}
+.card img{width:120px;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.card figcaption{font:italic 500 15px var(--body);color:var(--mute);max-width:16ch}
+.f{display:grid;gap:14px;background:#fff;border:1px solid #ead9ce;border-radius:6px;padding:30px;box-shadow:0 18px 40px -28px rgba(60,30,10,.35)}
+.f label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);padding:12px 14px;border:1px solid #d9c6ba;border-radius:4px;background:var(--paper);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--gold-d);outline-offset:0;border-color:var(--gold-d)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:600 18px var(--body);background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:16px;cursor:pointer}
+.f button:hover{background:#333}
+.fine{font-size:13px;color:var(--mute)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600}
+
+/* footer */
+footer{background:var(--ink);color:#cfc4bd;padding:56px 0 96px}
+.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:16px}
+.foot-brand img{width:72px;filter:brightness(1.02)}
+.foot-brand p{margin:0;font:800 20px/1.2 var(--disp);text-transform:uppercase;color:var(--paper)}
+.foot-brand span{display:block;font:italic 500 15px var(--body);text-transform:none;color:var(--gold)}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-size:16px}
+.foot-nap a{color:var(--paper)}
+.credit{grid-column:1/-1;margin:16px 0 0;padding-top:20px;border-top:1px solid #2e2a28;font-size:14px}
+.credit span{color:#5f5550;margin:0 6px}
+.credit a{color:#cfc4bd}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hero-in,.owner-in,.est-in{grid-template-columns:1fr}
+  .entry{justify-self:center;width:min(78%,380px)}
+  .row,.row.flip{grid-template-columns:1fr;gap:28px}
+  .row.flip figure{order:0}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hdr-in{height:62px;gap:12px}
+  .brand{font-size:14px}.brand img{width:42px}
+  .hdr-call{display:none}
+  .hero{padding:32px 0 48px}
+  .wash{width:120%;right:-40%}
+  .lede{font-size:18px;margin:16px 0 24px}
+  .btn{width:100%;justify-content:center}
+  .acts{gap:14px}
+  .entry{width:72%;margin-top:4px}
+  .work{padding-top:64px}
+  .plaques li{grid-template-columns:96px 1fr;padding:16px 20px 16px 24px;gap:14px}
+  .plaques b{font-size:38px}
+  .f{padding:20px}.f .two{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--paper);
+    text-decoration:none;font:600 18px var(--body);padding:15px;border-radius:6px;transform:translateY(140%);transition:transform .25s}
+  .callbar.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .leaf,.turn{transition:none}
+}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}

@@ -1,0 +1,143 @@
+/* VP Fence (Skiatook). Built around THEIR Facebook logo: black square, huge royal-blue condensed "VP" standing in
+   front of a white picket fence, aqua/mint block-caps "FENCE". THEIRS: black #000, royal blue #2a5cff, aqua #7ff5e6,
+   white pickets. OURS: soft black #0b0d12 for bands, mist #c9d3e6 body text on black, blue-tint #e9fffb.
+   Blue is used only at display size (4.1:1 on black); buttons are aqua with black text (16:1).
+   Signature: "Pick your fence": a full-width drawn fence that rebuilds itself as wood, vinyl, chain link, farm, gate. */
+:root{--black:#000;--soft:#0b0d12;--blue:#2a5cff;--aqua:#7ff5e6;--aqua-d:#4fd9c7;--white:#fff;--mist:#c9d3e6;--dim:#8a93a6;
+  --wrap:1200px;--gut:clamp(20px,4.5vw,56px);--disp:'Anton',Impact,sans-serif;--body:'Sofia Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:400 19px/1.6 var(--body);color:var(--mist);background:var(--black);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+figure{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2{font-family:var(--disp);font-weight:400;margin:0;line-height:1.02;color:var(--white);text-wrap:balance;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.sample{margin:0;background:#11141c;color:var(--dim);font-size:13px;text-align:center;padding:7px 16px}
+
+.hdr{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.solid{border-color:#1c2130}
+.hdr-in{display:flex;align-items:center;gap:28px;height:70px}
+.brand,.foot-lock{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-family:var(--disp);text-transform:uppercase;line-height:1}
+.b-vp{color:var(--blue);font-size:34px;letter-spacing:-.01em}
+.b-f{color:var(--aqua);font-size:22px}
+.hdr nav{display:flex;gap:26px;margin-left:auto;font-size:17px}
+.hdr nav a{text-decoration:none;color:var(--dim)}.hdr nav a:hover{color:var(--white)}
+.hdr-call{display:flex;align-items:center;gap:8px;background:var(--aqua);color:#000;text-decoration:none;font:800 16px var(--body);padding:11px 18px;border-radius:2px}
+.hdr-call:hover{background:var(--white)}
+
+/* hero: the logo lockup is the hero art */
+.hero{position:relative;padding:40px 0 0}
+.hero-in{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;position:relative;z-index:2}
+.lockup{position:relative;display:grid;justify-items:start;width:max-content;justify-self:center;line-height:.8;padding:10px 0 0}
+.lockup .vp{position:relative;z-index:2;font:400 clamp(170px,22vw,310px)/.82 var(--disp);color:var(--blue);letter-spacing:-.02em}
+.lockup .pk{position:absolute;z-index:1;left:-12%;top:21%;width:124%;height:34%;color:var(--white)}
+.lockup .fence{font:400 clamp(72px,9.4vw,132px)/.9 var(--disp);color:var(--aqua);text-transform:uppercase;letter-spacing:.01em;margin-top:6px}
+.hero h1{font-size:clamp(40px,4.6vw,64px)}
+.lede{font-size:20px;max-width:34ch;margin:20px 0 30px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--aqua);color:#000;text-decoration:none;font:800 19px var(--body);padding:17px 26px;border-radius:2px;transition:background .15s,transform .15s}
+.btn:hover{background:var(--white)}.btn:active{transform:translateY(1px)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--white);text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:6px;text-decoration-thickness:3px}
+.link svg{transition:transform .15s}.link:hover svg{transform:translateX(3px)}
+.hero-photo{margin-top:56px;position:relative;z-index:1}
+.hero-photo img{width:100%;height:clamp(240px,34vw,460px);object-fit:cover;object-position:50% 88%;filter:saturate(.85)}
+
+
+/* fence builder (signature) */
+.build{padding:96px 0 0;background:var(--soft)}
+.build-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.build h2,.family h2,.estimate h2{font-size:clamp(44px,5.6vw,76px)}
+.build-head p{margin:0;max-width:34ch}
+.picker{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.picker button{font:600 17px var(--body);color:var(--white);background:transparent;border:2px solid #2a3142;border-radius:2px;padding:11px 18px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.picker button:hover{border-color:var(--blue)}
+.picker button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.yard{margin-top:40px;border-bottom:14px solid #16351f;background:linear-gradient(transparent 70%,#0f2416 70%)}
+#fence{display:block;width:100%;height:clamp(180px,22.6vw,340px)}
+#fence .draw{animation:rise .5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+#fence .slide{animation:slot .6s .55s cubic-bezier(.3,.7,.2,1) both}
+@keyframes slot{from{transform:translateY(-140px) rotate(-8deg)}}
+#fence .stain{animation:sweep 1.2s .3s ease-in-out both}
+@keyframes sweep{from{transform:scaleX(0)}}
+.build-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;padding-bottom:56px}
+.build-foot p{margin:0;color:var(--white);font-size:20px}
+
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--black)}
+.photos figure{position:relative}
+.photos img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.photos figcaption{position:absolute;left:16px;bottom:14px;font:400 26px var(--disp);text-transform:uppercase;color:var(--white);text-shadow:0 1px 12px rgba(0,0,0,.7)}
+
+/* family band: aqua like the FENCE block */
+.family{background:var(--aqua);color:#06221f;padding:96px 0}
+.fam-in{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.year{margin:0;font:400 clamp(110px,16vw,220px)/.8 var(--disp);color:var(--blue)}
+.family h2{color:#000}
+.family p{max-width:46ch;margin:18px 0 24px}
+.family .link{color:#000;text-decoration-color:#000}
+
+.estimate{padding:104px 0}
+.est-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.est-copy p{max-width:32ch}
+.est-phone{display:inline-flex;align-items:center;gap:10px;font:400 40px var(--disp);color:var(--aqua);text-decoration:none;margin:8px 0}
+.addr{color:var(--dim)!important;font-size:16px}
+.est-pk{width:100%;height:56px;color:#222a3a;margin-top:28px}
+.f{display:grid;gap:14px;background:var(--soft);border:1px solid #1f2533;border-top:4px solid var(--blue);border-radius:2px;padding:30px}
+.f label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--white)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;color:var(--white);padding:12px 14px;border:1px solid #2a3142;border-radius:2px;background:#000;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--aqua);outline-offset:0}
+.f ::placeholder{color:#6d7588}
+.f input[type=date]{color-scheme:dark}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{font:800 18px var(--body);background:var(--aqua);color:#000;border:0;border-radius:2px;padding:16px;cursor:pointer}
+.f button:hover{background:var(--white)}
+.fine{font-size:13px;color:var(--dim)}
+.booking-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-result{margin:0;font-weight:600;color:var(--white)}
+.consent-pick{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;line-height:1.45;color:var(--dim)!important}
+.consent-pick input{width:18px!important;height:18px;flex:none;margin:2px 0 0;padding:0}
+
+footer{background:var(--soft);padding:56px 0 96px;border-top:1px solid #1c2130}
+.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:center}
+.foot-lock{margin:0}.foot-lock .b-vp{font-size:64px}.foot-lock .b-f{font-size:40px}
+.foot-nap{display:grid;gap:4px;justify-items:end;font-size:16px}
+.foot-nap a{color:var(--white)}
+.credit{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid #1c2130;font-size:14px;color:var(--dim)}
+.credit span{color:#3a4152;margin:0 6px}
+.callbar{display:none}
+
+@media (max-width:900px){
+  .hdr nav{display:none}
+  .hero-in,.est-in{grid-template-columns:1fr;gap:28px}
+  .lockup{justify-self:start;margin-left:8%}
+  .photos{grid-template-columns:1fr 1fr}
+  .fam-in{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hdr-in{height:60px}
+  .hdr-call{display:none}
+  .hero{padding-top:20px}
+  .lockup .vp{font-size:132px}
+  .lockup .fence{font-size:57px}
+  .lede{font-size:18px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center}
+  .hero-photo{margin-top:24px}
+  .hero-photo img{height:220px}
+  .build{padding-top:64px}
+  .picker button{font-size:16px;padding:10px 14px}
+  .f{padding:20px}.f .two{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}.foot-nap{justify-items:start}
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--aqua);color:#000;
+    text-decoration:none;font:800 18px var(--body);padding:15px;border-radius:2px;transform:translateY(140%);transition:transform .25s}
+  .callbar.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #fence *{animation:none!important}
+}
+#fence .stain,#fence .slide{transform-box:fill-box;transform-origin:left center}
