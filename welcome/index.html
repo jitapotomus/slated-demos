@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're in | Slated Studio</title>
+<link rel="stylesheet" href="../packages/packages.css">
+</head>
+<body>
+<header class="top">
+  <h1>Thank you, you're in!</h1>
+  <p id="pk">Your payment went through. Stripe emailed you a receipt.</p>
+</header>
+<section class="see">
+  <h2>What happens next</h2>
+  <ol class="steps">
+    <li><b>Within 1 business day:</b> Robert texts or emails you a short setup form. It takes about 10 minutes.</li>
+    <li><b>Days 1 to 5:</b> we build your site around your logo and colors and set up your app. You see it before it goes live and get 2 rounds of changes.</li>
+    <li id="catch"><b>Setup call (15 minutes):</b> we set your prices and booking rules, give your AI receptionist its phone number, and turn on call forwarding together.</li>
+    <li><b>About 7 days:</b> you're live.</li>
+  </ol>
+  <h2>Have these ready (helps a lot)</h2>
+  <ul class="steps">
+    <li>Your logo (any photo of it is fine) and 5 to 10 photos of your work</li>
+    <li>Your services, the towns you work in, and your hours</li>
+    <li>A domain name you like (or we suggest one)</li>
+    <li class="c2">Your prices for common jobs, so the receptionist can give honest ranges</li>
+    <li class="c2">Who your phone carrier is (for call forwarding)</li>
+  </ul>
+  <p>Questions any time: <a href="tel:+18653453670">(865) 345-3670</a> or <a href="mailto:robert@slatedstudio.com">robert@slatedstudio.com</a>.</p>
+  <p class="who">You can cancel your monthly plan as our <a href="/terms/">service terms</a> describe. Robert, Slated Studio.</p>
+</section>
+<script>
+{const p=new URLSearchParams(location.search).get('p')||'';
+ const names={website:'Website',catch_solo:'Catch Every Lead',catch_zero:'Catch Every Lead ($0 down)',catch_team:'Catch Every Lead (Team)'};
+ if(names[p])document.getElementById('pk').textContent='Your '+names[p]+' plan is set up. Stripe emailed you a receipt.';
+ if(!p.startsWith('catch')){document.getElementById('catch').remove();document.querySelectorAll('.c2').forEach(e=>e.remove())}}
+</script>
+</body>
+</html>
