@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built 2 Clean | Detailing, Ceramic Coatings, Paint and Gelcoat Correction, Davis, OK</title>
+<meta name="description" content="Built 2 Clean, 117 E Main St, Davis, Oklahoma: premium detailing, ceramic coatings, paint and gelcoat correction. Call (580) 618-5144.">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://slated-booking.shocktron7.workers.dev; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script><script src="main.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></symbol>
+  <symbol id="logo" viewBox="0 0 290 140"><path d="M44 34h188l12 12v66l-10 12H44l-12-12V46Z" fill="#000" stroke="#d62020" stroke-width="4"/>
+    <path d="M128 36c14-8 22-17 36-19l94-2c10 0 16 6 13 14l-4 12h-40c-22-6-56-6-99-5Z" fill="#d62020"/><path d="M226 41h44v9h-44Z" fill="#a51515"/>
+    <text x="138" y="108" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-style="italic" font-size="72" fill="#fff" letter-spacing="2">B2C</text></symbol>
+  <symbol id="dap" viewBox="0 0 160 120"><path d="M8 34c12-8 22-20 38-22l92-2c12 0 18 7 15 16l-6 16h-40c-26-6-60-7-99-8Z" fill="#d62020"/><path d="M98 40h52v12H98Z" fill="#8f1212"/><ellipse cx="124" cy="62" rx="34" ry="10" fill="#26262b"/><ellipse cx="124" cy="60" rx="30" ry="7" fill="#e7e2d6"/></symbol>
+</svg>
+<p class="sample">Sample website made by Slated Studio for Built 2 Clean. The B2C logo is redrawn from their Facebook logo; photos are stand-ins. Not live yet.</p>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#" aria-label="Built 2 Clean, home"><svg class="lg" role="img" aria-label="B2C logo"><use href="#logo"/></svg><span>Built 2 Clean</span></a>
+    <nav><a href="#polish">Hold to polish</a><a href="#services">Services</a><a href="#visit">Visit</a></nav>
+    <a class="hdr-call" href="tel:+15806185144"><svg><use href="#phone"/></svg><span class="n">(580) 618-5144</span><span class="s">Call</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-pic"><img src="img/det-polish.jpg" alt="A detailer machine polishing a white car's paint" width="1600" height="1067"></div>
+  <div class="wrap hero-in">
+    <p class="where"><svg><use href="#pin"/></svg>Main Street, Davis, Oklahoma</p>
+    <h1>Swirls out. <span>Shine back.</span></h1>
+    <p class="lede">Built 2 Clean does premium detailing, ceramic coatings and paint correction. Gelcoat correction for boats, too.</p>
+    <div class="acts">
+      <a class="btn" href="tel:+15806185144"><svg><use href="#phone"/></svg>Call (580) 618-5144</a>
+      <a class="link" href="#visit">Book a time <svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="polish" id="polish">
+  <div class="wrap pol-in">
+    <div class="p-copy">
+      <h2>Hold to polish.</h2>
+      <p id="psay">Press and hold. Let go to stop.</p>
+      <div class="switch" role="group" aria-label="Paint or gelcoat">
+        <button type="button" class="sw" data-k="car" aria-pressed="true">Car paint</button>
+        <button type="button" class="sw" data-k="boat" aria-pressed="false">Boat gelcoat</button>
+      </div>
+      <button type="button" class="hold" id="hold"><span class="bar" id="hbar"></span><span class="ht" id="ht">Hold to polish</span></button>
+      <p class="pct"><b id="pct">0%</b> corrected</p>
+    </div>
+    <div class="panel" id="panel">
+      <img id="pimg" src="img/det-redpaint.jpg" alt="Glossy red car paint" width="1600" height="1068">
+      <canvas id="haze" aria-hidden="true"></canvas>
+      <svg class="dap" id="pol" aria-hidden="true"><use href="#dap"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap svc-in">
+    <div class="s-head">
+      <h2>What Built 2 Clean does.</h2>
+      <blockquote>"BUILT2CLEAN is your expert for Premium Detailing, Ceramic Coatings, Paint And Gelcoat Corrections"<cite>Built 2 Clean, on Facebook</cite></blockquote>
+    </div>
+    <ol class="list">
+      <li><b>Premium detailing</b><span>A thorough clean, inside and out.</span></li>
+      <li><b>Ceramic coatings</b><span>A hard, slick layer over the paint that makes water bead and roll off.</span></li>
+      <li><b>Paint correction</b><span>Machine polishing that takes out swirls and haze so the paint reflects again.</span></li>
+      <li><b>Gelcoat correction</b><span>Brings chalky, faded boat gelcoat back to a shine.</span></li>
+    </ol>
+    <figure class="boat"><img src="img/det-boattrailer.jpg" alt="A fiberglass boat on a trailer beside a lake" width="1600" height="1067"><figcaption>Boats too: gelcoat correction.</figcaption></figure>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap v-in">
+    <div class="v-copy">
+      <h2>Come by the shop.</h2>
+      <p class="addr"><svg><use href="#pin"/></svg><span>117 E Main St<br>Davis, OK 73030</span></p>
+      <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Built%202%20Clean%20117%20E%20Main%20St%2C%20Davis%2C%20OK%2073030" rel="noopener">Open in Maps <svg><use href="#arrow"/></svg></a>
+      <p>Serving Davis and the Murray area. Call, or send what you drive and what it needs.</p>
+      <a class="v-phone" href="tel:+15806185144"><svg><use href="#phone"/></svg>(580) 618-5144</a>
+    </div>
+    <form class="demo-form f" data-v2="true" data-phone="(580) 618-5144" data-business="Built 2 Clean" data-endpoint="https://slated-booking.shocktron7.workers.dev/v1/request" data-site="fe871d93-aeac-4149-954c-c4e673fd5a88" data-demo="true" data-demo-business="Built 2 Clean">
+      <div class="two"><label>Your name<input name="name" maxlength="120" required autocomplete="name"></label><label>Phone<input name="phone" maxlength="40" type="tel" required autocomplete="tel"></label></div>
+      <label>Email (optional)<input type="email" name="email" maxlength="254" autocomplete="email"></label>
+      <label>What do you need?<select name="service" id="svc" required><option>Premium detailing</option><option>Ceramic coating</option><option>Paint correction</option><option>Gelcoat correction (boat)</option><option>Not sure, help me pick</option></select></label>
+      <div class="two"><label>Best day<input name="day" type="date"></label><label>Best time<select name="time"><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="any">Any time</option></select></label></div>
+      <textarea name="message" id="msg" maxlength="2000" rows="4" placeholder="Year, make and model (or boat size), and what bothers you about it" aria-label="About your vehicle or boat"></textarea>
+      <button type="submit">Send request</button>
+      <span class="fine">We only use this to contact you about your request. <a href="privacy.html">Privacy</a></span>
+      <input type="text" name="hp" class="booking-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="t">
+      <p class="form-result" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <svg class="f-logo" role="img" aria-label="B2C logo, redrawn"><use href="#logo"/></svg>
+    <figure class="orig"><img src="img/fb-logo.jpg" alt="Their original Facebook logo" width="200" height="200"><figcaption>Their Facebook logo (left: our redraw)</figcaption></figure>
+    <div class="f-nap"><b>Built 2 Clean</b><span>117 E Main St, Davis, OK 73030</span><a href="tel:+15806185144">(580) 618-5144</a><a href="https://www.facebook.com/BUILT2CLEAN" rel="noopener">Facebook</a></div>
+    <p class="credit">&copy; 2026 Built 2 Clean <span>|</span> <a href="privacy.html">Privacy</a> <span>|</span> Website by Slated Studio, logo redrawn from theirs</p>
+  </div>
+</footer>
+<a class="callbar" href="tel:+15806185144"><svg><use href="#phone"/></svg>Call (580) 618-5144</a>
+</body>
+</html>
