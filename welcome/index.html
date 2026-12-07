@@ -33,7 +33,7 @@
 </section>
 <script>
 {const p=new URLSearchParams(location.search).get('p')||'';
- const names={website:'Website',catch_solo:'Catch Every Lead',catch_zero:'Catch Every Lead ($0 down)',catch_team:'Catch Every Lead (Team)'};
+ const names={website:'Presence',catch_solo:'Complete',catch_zero:'Complete ($0 down)',catch_team:'Complete (Team)'};
  if(names[p])document.getElementById('pk').textContent='Your '+names[p]+' plan is set up. Stripe emailed you a receipt.';
  if(!p.startsWith('catch')){document.getElementById('catch').remove();document.querySelectorAll('.c2').forEach(e=>e.remove())}}
 </script>
