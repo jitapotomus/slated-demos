@@ -24,7 +24,7 @@ iframe{border:0;width:100%;height:100%;background:#fff}.phone iframe{width:390px
 <div class="row"><textarea id="note" placeholder="Note (what to fix, what you like)"></textarea><button id="copy">Copy all</button></div>
 <div id="done"></div></div>
 <script>{
-const S=[["wolf-cleaning-company-llc-dickson--v3","Wolf Cleaning Company | Veteran-Owned Cleaning in Dickson, OK"],["4t-concrete-pumping-whitesboro--v3","4T Concrete Pumping | Concrete Pump Service, Whitesboro, TX"],["sd-detailing-tishomingo--v3","SD Detailing | Auto, Boat, RV, ATV and Farm Equipment Detailing, Tishomingo, OK"],["built-2-clean-davis--v3","Built 2 Clean | Detailing, Ceramic Coatings, Paint and Gelcoat Correction, Davis, OK"],["shady-greens-landscaping-lone-grove--v3","Shady Greens Landscaping | Lone Grove, OK"],["no-mow-worries-lawn-and-tree-service-madill--v3","No Mow Worries Lawn and Tree Service | Madill, OK"]];
+const S=[["ninja-co-heat-air-ardmore--v3","Ninja Co. Heat &amp; Air | Heating and Air Conditioning, Ardmore OK"],["thomas-timeless-detailing-idaho-falls--v3","Thomas Timeless Detailing | Auto Detailing, Idaho Falls ID"],["hb-lawn-and-home-care-pocatello--v3","HB Lawn and Home Care | Yard and Outdoor Home Services, Pocatello ID"],["weaver-concrete-rexburg--v3","Weaver Concrete | Locally Owned Concrete, Rexburg ID"],["b-b-lawn-service-moscow--v3","B&amp;B Lawn Service | Father and Son Lawn Care, Moscow ID"],["bill-s-tree-services-colfax--v3","Bill's Tree Services | Tree Trimming and Removal, Colfax WA"]];
 let R={};try{R=JSON.parse(localStorage.getItem('v3rates')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('v3rates',JSON.stringify(R))}catch(e){}};
 const $=id=>document.getElementById(id);
